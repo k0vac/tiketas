@@ -1,6 +1,8 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
 import { getMovieBySlug } from '#/assets/movies.ts'
 import ScreeningTable from '#/components/ScreeningTable.tsx'
+import { usePageTitle } from '#/i18n/usePageTitle.ts'
 import {
   formatDateLabel,
   formatRuntime,
@@ -30,12 +32,15 @@ export const Route = createFileRoute('/movies/$slug')({
 })
 
 function MovieDetails() {
+  const { t, i18n } = useTranslation()
   const { movie } = Route.useLoaderData()
+  usePageTitle(`${movie.title} · Tiketas`)
   const trailerKey = getTrailerKey(movie)
   const movieScreenings = getMovieScreenings(movie.id)
   const dates = getUpcomingDates(movie.id, 5)
   const directors = movie.directors.join(', ')
   const starring = movie.cast.slice(0, 6).map((person) => person.name)
+  const runtime = formatRuntime(movie.runtime, i18n.language)
 
   return (
     <main className="pb-10">
@@ -54,7 +59,7 @@ function MovieDetails() {
               to="/"
               className="mb-4 inline-block text-xs font-bold tracking-[0.16em] text-[#e8b2ab] uppercase no-underline"
             >
-              ← Repertoar
+              {t('movie.back')}
             </Link>
             <h1 className="display-title mb-3 text-4xl leading-[0.95] font-bold sm:text-6xl">
               {movie.title}
@@ -70,7 +75,7 @@ function MovieDetails() {
         <div className="overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-black shadow-[0_22px_44px_rgba(110,34,30,0.12)]">
           <div className="relative aspect-video">
             <iframe
-              title={`${movie.title} trailer`}
+              title={t('movie.trailer', { title: movie.title })}
               src={`https://www.youtube-nocookie.com/embed/${trailerKey}`}
               className="absolute inset-0 h-full w-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -80,17 +85,27 @@ function MovieDetails() {
         </div>
 
         <aside className="island-shell rounded-[1.5rem] p-6">
-          <p className="island-kicker mb-3">Details</p>
+          <p className="island-kicker mb-3">{t('movie.details')}</p>
           <dl className="m-0 grid gap-3 text-sm">
-            <Meta label="Directed by" value={directors || 'TBA'} />
-            <Meta label="Runtime" value={formatRuntime(movie.runtime)} />
+            <Meta label={t('movie.directedBy')} value={directors || t('movie.tba')} />
+            <Meta label={t('movie.runtime')} value={runtime ?? t('movie.tba')} />
             <Meta
-              label="Released"
-              value={movie.releaseDate ? formatDateLabel(movie.releaseDate, 'long') : 'TBA'}
+              label={t('movie.released')}
+              value={
+                movie.releaseDate
+                  ? formatDateLabel(movie.releaseDate, 'long', i18n.language)
+                  : t('movie.tba')
+              }
             />
-            <Meta label="Rating" value={movie.certification ?? 'Unrated'} />
-            <Meta label="Genre" value={movie.genres.join(', ') || 'TBA'} />
-            <Meta label="Starring" value={starring.join(', ')} />
+            <Meta
+              label={t('movie.rating')}
+              value={movie.certification ?? t('movie.unrated')}
+            />
+            <Meta
+              label={t('movie.genre')}
+              value={movie.genres.join(', ') || t('movie.tba')}
+            />
+            <Meta label={t('movie.starring')} value={starring.join(', ')} />
           </dl>
           {dates.length > 0 ? (
             <div className="mt-5 flex flex-wrap gap-2">
@@ -99,7 +114,7 @@ function MovieDetails() {
                   key={date}
                   className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-3 py-1 text-xs font-semibold text-[var(--sea-ink)]"
                 >
-                  {formatDateLabel(date)}
+                  {formatDateLabel(date, 'short', i18n.language)}
                 </span>
               ))}
             </div>
@@ -116,9 +131,9 @@ function MovieDetails() {
       ) : null}
 
       <section className="page-wrap px-4 pt-10">
-        <p className="island-kicker mb-2">Blagajna</p>
+        <p className="island-kicker mb-2">{t('movie.boxOffice')}</p>
         <h2 className="display-title mb-5 text-3xl text-[var(--sea-ink)]">
-          Availability and ticket prices
+          {t('movie.availability')}
         </h2>
         <ScreeningTable screenings={movieScreenings} />
       </section>

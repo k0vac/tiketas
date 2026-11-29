@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
 import type { MovieProfile } from '#/assets/types.ts'
 import { formatDateLabel, getNextScreening } from '#/lib/cinema.ts'
 
 export default function MovieCard({ movie }: { movie: MovieProfile }) {
+  const { t, i18n } = useTranslation()
   const next = getNextScreening(movie.id)
 
   return (
@@ -31,8 +33,8 @@ export default function MovieCard({ movie }: { movie: MovieProfile }) {
         </h3>
         <p className="mt-1.5 mb-0 text-sm text-[var(--sea-ink-soft)]">
           {next
-            ? `${formatDateLabel(next.date)} · ${next.time}`
-            : 'Dates to be announced'}
+            ? `${formatDateLabel(next.date, 'short', i18n.language)} · ${next.time}`
+            : t('movieCard.tba')}
         </p>
       </div>
     </Link>

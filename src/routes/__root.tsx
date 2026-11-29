@@ -1,9 +1,15 @@
+import { useEffect } from 'react'
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { useTranslation } from 'react-i18next'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import NotFound from '../components/NotFound'
+import {
+  htmlLang,
+  readStoredLocale,
+} from '../i18n/config.ts'
 import { withBase } from '../lib/paths'
 
 import appCss from '../styles.css?url'
@@ -26,7 +32,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Tiketas is a mock Belgrade cinema for tickets, popcorn, and evening seats.',
+          'Tiketas je lažni beogradski bioskop za ulaznice, kokice i večernja sedišta.',
       },
     ],
     links: [
@@ -44,14 +50,36 @@ export const Route = createRootRoute({
   notFoundComponent: NotFound,
 })
 
+function I18nHydrate() {
+  const { i18n, t } = useTranslation()
+
+  useEffect(() => {
+    const stored = readStoredLocale()
+    if (stored !== i18n.language) {
+      void i18n.changeLanguage(stored)
+    }
+  }, [i18n])
+
+  useEffect(() => {
+    document.documentElement.lang = htmlLang(i18n.language)
+    const description = document.querySelector('meta[name="description"]')
+    if (description) {
+      description.setAttribute('content', t('meta.description'))
+    }
+  }, [i18n.language, t])
+
+  return null
+}
+
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="sr" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(142,47,44,0.22)]">
+        <I18nHydrate />
         <Header />
         {children}
         <Footer />

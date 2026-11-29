@@ -1,26 +1,27 @@
 import { Link } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
 import { cinema } from '#/lib/cinema.ts'
-import { withBase } from '#/lib/paths.ts'
+import BrandLogo from './BrandLogo'
 
 export default function Footer() {
+  const { t } = useTranslation()
   const year = new Date().getFullYear()
 
   return (
     <footer className="site-footer mt-16 px-4 pb-12 pt-10 text-[var(--sea-ink-soft)]">
       <div className="page-wrap grid gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <img
-            src={withBase('/assets/img/brand/logotiketas.png') ?? ''}
-            alt="Tiketas"
-            className="mb-4 h-12 w-auto object-contain"
-          />
+          <BrandLogo className="mb-4 h-12 w-auto object-contain" />
           <p className="m-0 max-w-sm text-sm leading-6">
-            {cinema.tagline}. Tickets, popcorn, and evening seats at{' '}
-            {cinema.address}, {cinema.district}.
+            {t('footer.blurb', {
+              tagline: cinema.tagline,
+              address: cinema.address,
+              district: cinema.district,
+            })}
           </p>
         </div>
         <div>
-          <p className="island-kicker mb-3">Visit</p>
+          <p className="island-kicker mb-3">{t('footer.visit')}</p>
           <p className="m-0 text-sm leading-7 text-[var(--sea-ink)]">
             {cinema.address}
             <br />
@@ -30,28 +31,28 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <p className="island-kicker mb-3">Inside</p>
+          <p className="island-kicker mb-3">{t('footer.inside')}</p>
           <div className="flex flex-col gap-2 text-sm font-semibold">
             <Link to="/" className="text-[var(--sea-ink)] no-underline hover:text-[var(--maroon)]">
-              Now showing
+              {t('nav.nowShowing')}
             </Link>
             <Link
               to="/snacks"
               className="text-[var(--sea-ink)] no-underline hover:text-[var(--maroon)]"
             >
-              Snacks & drinks
+              {t('footer.snacks')}
             </Link>
             <Link
               to="/about"
               className="text-[var(--sea-ink)] no-underline hover:text-[var(--maroon)]"
             >
-              About Tiketas
+              {t('footer.about')}
             </Link>
           </div>
         </div>
       </div>
       <p className="page-wrap mt-10 text-xs tracking-wide text-[var(--sea-ink-soft)]">
-        © {year} Tiketas Bioskop. A mock box office — no real payments.
+        {t('footer.copyright', { year })}
       </p>
     </footer>
   )

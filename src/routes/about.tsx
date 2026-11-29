@@ -1,52 +1,61 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
+import { usePageTitle } from '#/i18n/usePageTitle.ts'
 import { cinema } from '#/lib/cinema.ts'
 
 export const Route = createFileRoute('/about')({
   component: About,
   head: () => ({
-    meta: [{ title: 'About · Tiketas' }],
+    meta: [{ title: 'O nama · Tiketas' }],
   }),
 })
 
 function About() {
+  const { t } = useTranslation()
+  usePageTitle(t('meta.about'))
+
   return (
     <main className="page-wrap px-4 py-12">
       <section className="island-shell overflow-hidden rounded-[2rem]">
         <div className="grid gap-0 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="p-6 sm:p-10">
-            <p className="island-kicker mb-3">Bioskop</p>
+            <p className="island-kicker mb-3">{t('about.kicker')}</p>
             <h1 className="display-title mb-4 text-4xl text-[var(--sea-ink)] sm:text-5xl">
-              A small cinema with a loud maroon curtain.
+              {t('about.title')}
             </h1>
             <p className="mb-4 max-w-2xl text-base leading-7 text-[var(--sea-ink-soft)]">
-              Tiketas is a mock box office for {cinema.city}: nine films, five
-              days of times, popcorn in the lobby, and no real payments. It is a
-              proof of concept for how a neighbourhood cinema might sell seats
-              and snacks from one cream-coloured foyer.
+              {t('about.p1', { city: cinema.city })}
             </p>
             <p className="m-0 max-w-2xl text-base leading-7 text-[var(--sea-ink-soft)]">
-              Walk in at {cinema.address}, {cinema.district}. English prints
-              with Serbian subtitles. Student, regular, and VIP tickets at the
-              desk — online booking is still waiting in the wings.
+              {t('about.p2', {
+                address: cinema.address,
+                district: cinema.district,
+              })}
             </p>
           </div>
           <div className="border-t border-[var(--line)] bg-[color-mix(in_oklab,var(--cream-deep)_55%,transparent)] p-6 sm:p-10 lg:border-t-0 lg:border-l">
-            <p className="island-kicker mb-4">House notes</p>
+            <p className="island-kicker mb-4">{t('about.notes')}</p>
             <dl className="m-0 grid gap-4 text-sm">
               <div>
-                <dt className="font-semibold text-[var(--maroon)]">Address</dt>
+                <dt className="font-semibold text-[var(--maroon)]">
+                  {t('about.address')}
+                </dt>
                 <dd className="mt-1 text-[var(--sea-ink)]">
                   {cinema.address}, {cinema.district}, {cinema.city}
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-[var(--maroon)]">Box office</dt>
+                <dt className="font-semibold text-[var(--maroon)]">
+                  {t('about.boxOffice')}
+                </dt>
                 <dd className="mt-1 text-[var(--sea-ink)]">{cinema.phone}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-[var(--maroon)]">Programme</dt>
+                <dt className="font-semibold text-[var(--maroon)]">
+                  {t('about.programme')}
+                </dt>
                 <dd className="mt-1 text-[var(--sea-ink)]">
-                  Four halls · 16:15 to 21:45 · snacks at the šank
+                  {t('about.programmeValue')}
                 </dd>
               </div>
             </dl>

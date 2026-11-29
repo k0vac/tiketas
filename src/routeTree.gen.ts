@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as SnacksRouteImport } from './routes/snacks'
+import { Route as CheckoutScreeningIdRouteImport } from './routes/checkout/$screeningId'
 import { Route as MoviesSlugRouteImport } from './routes/movies/$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const SnacksRoute = SnacksRouteImport.update({
   path: '/snacks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutScreeningIdRoute = CheckoutScreeningIdRouteImport.update({
+  id: '/checkout/$screeningId',
+  path: '/checkout/$screeningId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoviesSlugRoute = MoviesSlugRouteImport.update({
   id: '/movies/$slug',
   path: '/movies/$slug',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/snacks': typeof SnacksRoute
+  '/checkout/$screeningId': typeof CheckoutScreeningIdRoute
   '/movies/$slug': typeof MoviesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/snacks': typeof SnacksRoute
+  '/checkout/$screeningId': typeof CheckoutScreeningIdRoute
   '/movies/$slug': typeof MoviesSlugRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/snacks': typeof SnacksRoute
+  '/checkout/$screeningId': typeof CheckoutScreeningIdRoute
   '/movies/$slug': typeof MoviesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/snacks' | '/movies/$slug'
+  fullPaths:
+    '/' | '/about' | '/snacks' | '/checkout/$screeningId' | '/movies/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/snacks' | '/movies/$slug'
-  id: '__root__' | '/' | '/about' | '/snacks' | '/movies/$slug'
+  to: '/' | '/about' | '/snacks' | '/checkout/$screeningId' | '/movies/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/snacks'
+    | '/checkout/$screeningId'
+    | '/movies/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   SnacksRoute: typeof SnacksRoute
+  CheckoutScreeningIdRoute: typeof CheckoutScreeningIdRoute
   MoviesSlugRoute: typeof MoviesSlugRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SnacksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/$screeningId': {
+      id: '/checkout/$screeningId'
+      path: '/checkout/$screeningId'
+      fullPath: '/checkout/$screeningId'
+      preLoaderRoute: typeof CheckoutScreeningIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/movies/$slug': {
       id: '/movies/$slug'
       path: '/movies/$slug'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   SnacksRoute: SnacksRoute,
+  CheckoutScreeningIdRoute: CheckoutScreeningIdRoute,
   MoviesSlugRoute: MoviesSlugRoute,
 }
 export const routeTree = rootRouteImport

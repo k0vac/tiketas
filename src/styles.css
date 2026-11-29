@@ -1,10 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
   --color-cream: #f7f1e6;
   --color-maroon: #8e2f2c;
 }
@@ -148,7 +148,19 @@ a:hover {
 }
 
 .display-title {
-  font-family: "Fraunces", Georgia, serif;
+  font-family: var(--font-display);
+}
+
+.brand-logo-white {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo-color {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo-white {
+  display: block;
 }
 
 .island-shell {
@@ -266,6 +278,13 @@ a:hover {
   background: linear-gradient(180deg, var(--maroon), var(--maroon-deep));
 }
 
+.btn-maroon:disabled,
+.btn-cream:disabled {
+  opacity: 0.45;
+  transform: none;
+  cursor: not-allowed;
+}
+
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -348,6 +367,249 @@ a:hover {
   border: 1px solid color-mix(in oklab, var(--maroon) 28%, var(--line));
   background: color-mix(in oklab, var(--maroon) 8%, var(--foam));
   color: var(--sea-ink);
+}
+
+.checkout-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: checkout-step;
+}
+
+.checkout-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--sea-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.checkout-steps li::before {
+  counter-increment: checkout-step;
+  content: counter(checkout-step);
+  display: inline-flex;
+  width: 1.45rem;
+  height: 1.45rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 0.72rem;
+}
+
+.checkout-steps li[aria-current="step"] {
+  color: var(--sea-ink);
+}
+
+.checkout-steps li[aria-current="step"]::before {
+  border-color: color-mix(in oklab, var(--maroon) 50%, var(--line));
+  background: color-mix(in oklab, var(--maroon) 16%, var(--chip-bg));
+  color: var(--maroon-deep);
+}
+
+.chip-toggle {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--sea-ink);
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.chip-toggle[data-active="true"] {
+  border-color: color-mix(in oklab, var(--maroon) 55%, var(--line));
+  background: color-mix(in oklab, var(--maroon) 14%, var(--chip-bg));
+  color: var(--maroon-deep);
+}
+
+.lang-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--sea-ink-soft);
+}
+
+.lang-toggle button[data-active="true"] {
+  background: color-mix(in oklab, var(--maroon) 14%, var(--chip-bg));
+  color: var(--maroon-deep);
+}
+
+.seat-map-wrap {
+  overflow-x: auto;
+}
+
+.seat-screen {
+  margin: 0 auto 1.1rem;
+  width: min(100%, 28rem);
+  border-radius: 0.35rem 0.35rem 1.4rem 1.4rem;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--cream-deep) 70%, white), var(--cream-deep));
+  color: var(--sea-ink-soft);
+  padding: 0.45rem 1rem 0.7rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(110, 34, 30, 0.08);
+}
+
+.seat-table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: separate;
+  border-spacing: 0.28rem;
+  table-layout: fixed;
+}
+
+.seat-table th,
+.seat-table td {
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.seat-table thead th {
+  color: var(--sea-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.seat-row-label {
+  width: 1.6rem;
+  color: var(--maroon);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.seat-btn {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  border: 0;
+  background: transparent;
+  color: color-mix(in oklab, var(--sea-ink-soft) 70%, var(--cream-deep));
+  padding: 0.2rem 0;
+  cursor: pointer;
+}
+
+.seat-btn[data-state="open"]:hover {
+  color: var(--maroon);
+}
+
+.seat-btn[data-state="selected"] {
+  color: var(--maroon);
+}
+
+.seat-btn[data-state="taken"] {
+  color: color-mix(in oklab, var(--sea-ink-soft) 22%, var(--cream-deep));
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.seat-label {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--sea-ink-soft);
+}
+
+.seat-btn[data-state="selected"] .seat-label {
+  color: var(--maroon-deep);
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.2rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sea-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.seat-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.seat-legend li::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.2rem;
+  background: color-mix(in oklab, var(--sea-ink-soft) 70%, var(--cream-deep));
+}
+
+.seat-legend li[data-state="selected"]::before {
+  background: var(--maroon);
+}
+
+.seat-legend li[data-state="taken"]::before {
+  background: color-mix(in oklab, var(--sea-ink-soft) 35%, var(--cream-deep));
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  padding: 0.2rem 0.35rem;
+}
+
+.qty-stepper span {
+  min-width: 1.1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.qty-stepper button {
+  display: inline-flex;
+  width: 1.7rem;
+  height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--maroon) 12%, transparent);
+  color: var(--maroon-deep);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.qty-stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.checkout-field {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: var(--chip-bg);
+  color: var(--sea-ink);
+  padding: 0.8rem 0.95rem;
+  font: inherit;
+}
+
+.checkout-field:focus {
+  outline: 2px solid color-mix(in oklab, var(--maroon) 45%, transparent);
+  outline-offset: 1px;
 }
 
 button,

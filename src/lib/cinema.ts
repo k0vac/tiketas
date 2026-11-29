@@ -66,6 +66,10 @@ export const concessions = (concessionsJson as Array<Concession>).map(
 
 export const SAMPLE_TRAILER_KEY = 'aqz-KE-bpKQ'
 
+export function getScreeningById(id: string) {
+  return screenings.find((screening) => screening.id === id) ?? null
+}
+
 export function getMovieScreenings(movieId: number) {
   return screenings
     .filter((screening) => screening.movieId === movieId)
@@ -110,52 +114,53 @@ export function getTrailerKey(movie: MovieProfile) {
   return SAMPLE_TRAILER_KEY
 }
 
-export function formatRsd(amount: number) {
-  return new Intl.NumberFormat('sr-RS', {
+export function formatRsd(amount: number, language = 'sr') {
+  return new Intl.NumberFormat(language.startsWith('en') ? 'en-GB' : 'sr-RS', {
     style: 'currency',
     currency: 'RSD',
     maximumFractionDigits: 0,
   }).format(amount)
 }
 
-export function formatDateLabel(isoDate: string, style: 'short' | 'long' = 'short') {
+export function formatDateLabel(
+  isoDate: string,
+  style: 'short' | 'long' = 'short',
+  language = 'sr',
+) {
   const date = new Date(`${isoDate}T12:00:00`)
+  const locale = language.startsWith('en') ? 'en-GB' : 'sr-Latn-RS'
   if (style === 'long') {
-    return new Intl.DateTimeFormat('en-GB', {
+    return new Intl.DateTimeFormat(locale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
     }).format(date)
   }
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(locale, {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
   }).format(date)
 }
 
-export function formatRuntime(minutes: number | null) {
-  if (!minutes) return 'Runtime TBA'
+export function formatRuntime(minutes: number | null, language = 'sr') {
+  if (!minutes) return null
   const hours = Math.floor(minutes / 60)
   const rest = minutes % 60
-  if (hours === 0) return `${rest} min`
-  return `${hours}h ${rest.toString().padStart(2, '0')}m`
+  if (hours === 0) {
+    return language.startsWith('en') ? `${rest} min` : `${rest} min`
+  }
+  if (language.startsWith('en')) {
+    return `${hours}h ${rest.toString().padStart(2, '0')}m`
+  }
+  return `${hours}č ${rest.toString().padStart(2, '0')}m`
 }
 
-export function occupancyLabel(screening: Screening) {
+export function occupancyKey(screening: Screening) {
   const taken = screening.capacity - screening.availableSeats
   const percent = Math.round((taken / screening.capacity) * 100)
-  if (percent >= 90) return 'Almost full'
-  if (percent >= 65) return 'Selling fast'
-  return 'Seats open'
+  if (percent >= 90) return 'occupancy.full'
+  if (percent >= 65) return 'occupancy.fast'
+  return 'occupancy.open'
 }
 
-const LAST_SCREENING_KEY = 'tiketas-last-screening'
-
-export function rememberScreening(id: string) {
-  window.localStorage.setItem(LAST_SCREENING_KEY, id)
-}
-
-export function getRememberedScreening() {
-  return window.localStorage.getItem(LAST_SCREENING_KEY)
-}

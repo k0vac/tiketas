@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "homeTitle": "Tiketas — Cinema Belgrade",
+    "description": "Tiketas is a mock Belgrade cinema for tickets, popcorn, and evening seats.",
+    "about": "About · Tiketas",
+    "snacks": "Snacks · Tiketas",
+    "film": "Film · Tiketas",
+    "book": "Book · {{title}} · Tiketas",
+    "bookFallback": "Book · Tiketas"
+  },
+  "nav": {
+    "homeAria": "Tiketas home",
+    "nowShowing": "Now showing",
+    "snacks": "Snacks",
+    "about": "About"
+  },
+  "header": {
+    "city": "Belgrade · Stari Grad"
+  },
+  "language": {
+    "label": "Language",
+    "sr": "SR",
+    "en": "EN"
+  },
+  "theme": {
+    "matinee": "Matinee",
+    "evening": "Evening",
+    "matineeAria": "Matinee theme. Click for evening lighting.",
+    "eveningAria": "Evening theme. Click for the cream matinee look."
+  },
+  "footer": {
+    "blurb": "{{tagline}}. Tickets, popcorn, and evening seats at {{address}}, {{district}}.",
+    "visit": "Visit",
+    "inside": "Inside",
+    "snacks": "Snacks & drinks",
+    "about": "About Tiketas",
+    "copyright": "© {{year}} Tiketas Cinema. A mock box office — no real payments."
+  },
+  "home": {
+    "nowOnScreen": "Now on screen · {{name}}",
+    "filmDetails": "Film details",
+    "fullRepertoire": "Full repertoire",
+    "repertoire": "Repertoire",
+    "playingThisWeek": "Playing this week",
+    "weekIntro": "Five days of screenings from {{date}}. Pick a poster for times, prices, and the trailer.",
+    "bar": "Snack bar",
+    "intervalTitle": "Something for the interval",
+    "allSnacks": "All snacks"
+  },
+  "snacks": {
+    "bar": "Snack bar",
+    "title": "Beverages and snacks to go with the picture.",
+    "intro": "Collect these at the lobby counter, or add them while booking a seat. Prices are in dinars.",
+    "atLobby": "At the lobby",
+    "fallbackSubtitle": "Snack bar"
+  },
+  "about": {
+    "kicker": "Cinema",
+    "title": "A small cinema with a loud maroon curtain.",
+    "p1": "Tiketas is a mock box office for {{city}}: nine films, five days of times, popcorn in the lobby, and no real payments. It is a proof of concept for how a neighbourhood cinema might sell seats and snacks from one cream-coloured foyer.",
+    "p2": "Walk in at {{address}}, {{district}}. English prints with Serbian subtitles. Student, regular, and VIP tickets at the desk, or through a mock online checkout for seats and snacks.",
+    "notes": "House notes",
+    "address": "Address",
+    "boxOffice": "Box office",
+    "programme": "Programme",
+    "programmeValue": "Four halls · 16:15 to 21:45 · snacks at the counter"
+  },
+  "movie": {
+    "back": "← Repertoire",
+    "details": "Details",
+    "directedBy": "Directed by",
+    "runtime": "Runtime",
+    "released": "Released",
+    "rating": "Rating",
+    "genre": "Genre",
+    "starring": "Starring",
+    "tba": "TBA",
+    "unrated": "Unrated",
+    "trailer": "{{title}} trailer",
+    "boxOffice": "Box office",
+    "availability": "Availability and ticket prices"
+  },
+  "movieCard": {
+    "tba": "Dates to be announced"
+  },
+  "screening": {
+    "none": "No screenings are listed for the next few days.",
+    "subtitles": "subtitles",
+    "seats": "{{available}}/{{capacity}} seats",
+    "buy": "Buy ticket"
+  },
+  "occupancy": {
+    "open": "Seats open",
+    "fast": "Selling fast",
+    "full": "Almost full"
+  },
+  "tickets": {
+    "regular": "Regular",
+    "student": "Student",
+    "vip": "VIP"
+  },
+  "notFound": {
+    "title": "This screening is not on the reel.",
+    "body": "That page is missing from the Tiketas programme. Head back to the foyer and pick a film that is playing.",
+    "back": "Back to now showing"
+  },
+  "checkout": {
+    "loading": "Opening the box office…",
+    "stepSeat": "Seat",
+    "stepSnacks": "Snacks",
+    "stepPay": "Checkout",
+    "seatsKicker": "Hall",
+    "seatsTitle": "Pick your seat",
+    "snacksKicker": "Snack bar",
+    "snacksTitle": "Drinks and snacks",
+    "detailsKicker": "Box office",
+    "detailsTitle": "Your details",
+    "ticketType": "Ticket type",
+    "selectSeat": "Select at least one seat to continue.",
+    "seatsPicked_one": "{{count}} seat · {{price}}",
+    "seatsPicked_other": "{{count}} seats · {{price}}",
+    "continueSnacks": "Continue to snacks",
+    "snacksIntro": "Optional — add popcorn and drinks now, or continue with just the ticket. Everything is collected at the counter.",
+    "backSeats": "Back to seats",
+    "continueCheckout": "Continue to checkout",
+    "contact": "Contact",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "mockNote": "Mock booking only — no payment is taken and nothing is sent to a server. The order stays in this browser.",
+    "backSnacks": "Back to snacks",
+    "confirm": "Confirm booking",
+    "yourOrder": "Your order",
+    "seatsList": "Seats {{seats}}",
+    "ticketLine": "{{type}} tickets",
+    "snacks": "Snacks",
+    "none": "None",
+    "total": "Total",
+    "booked": "Booked",
+    "ready": "Your mock ticket is ready.",
+    "reference": "Reference <strong>{{id}}</strong> for {{title}}. Nothing was charged — this stays on this device as a stand-in for a real box office.",
+    "screening": "Screening",
+    "seats": "Seats",
+    "guest": "Guest",
+    "screen": "Screen",
+    "available": "Available",
+    "yourSeat": "Your seat",
+    "taken": "Taken",
+    "seatTaken": "Seat {{id}}, taken",
+    "seat": "Seat {{id}}",
+    "fewer": "Fewer {{title}}",
+    "more": "More {{title}}",
+    "timesType": "{{count}} × {{type}}",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email.",
+      "phone": "Please enter a phone number."
+    }
+  },
+  "concessions": {
+    "kokice": {
+      "subtitle": "Buttered popcorn",
+      "description": "Warm, salted popcorn popped to order. The classic cinema companion."
+    },
+    "kokakola330ml": {
+      "subtitle": "Ice-cold bottle",
+      "description": "A chilled 330ml cola, ready for the main feature."
+    },
+    "nacosi": {
+      "subtitle": "Corn chips",
+      "description": "Crunchy nacho chips for sharing in the dark of the hall."
+    }
+  }
+}

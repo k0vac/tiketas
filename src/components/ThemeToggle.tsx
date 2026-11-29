@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 type ThemeMode = 'light' | 'dark'
 
@@ -19,6 +20,7 @@ function applyThemeMode(mode: ThemeMode) {
 }
 
 export default function ThemeToggle() {
+  const { t } = useTranslation()
   const [mode, setMode] = useState<ThemeMode>('light')
 
   useEffect(() => {
@@ -35,9 +37,7 @@ export default function ThemeToggle() {
   }
 
   const label =
-    mode === 'dark'
-      ? 'Evening theme. Click for the cream matinee look.'
-      : 'Matinee theme. Click for evening lighting.'
+    mode === 'dark' ? t('theme.eveningAria') : t('theme.matineeAria')
 
   return (
     <button
@@ -47,7 +47,7 @@ export default function ThemeToggle() {
       title={label}
       className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] shadow-[0_8px_22px_rgba(110,34,30,0.08)] transition hover:-translate-y-0.5"
     >
-      {mode === 'dark' ? 'Evening' : 'Matinee'}
+      {mode === 'dark' ? t('theme.evening') : t('theme.matinee')}
     </button>
   )
 }

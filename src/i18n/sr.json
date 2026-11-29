@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "homeTitle": "Tiketas — Bioskop Beograd",
+    "description": "Tiketas je lažni beogradski bioskop za ulaznice, kokice i večernja sedišta.",
+    "about": "O nama · Tiketas",
+    "snacks": "Grickalice · Tiketas",
+    "film": "Film · Tiketas",
+    "book": "Rezervacija · {{title}} · Tiketas",
+    "bookFallback": "Rezervacija · Tiketas"
+  },
+  "nav": {
+    "homeAria": "Tiketas početna",
+    "nowShowing": "Repertoar",
+    "snacks": "Grickalice",
+    "about": "O nama"
+  },
+  "header": {
+    "city": "Beograd · Stari Grad"
+  },
+  "language": {
+    "label": "Jezik",
+    "sr": "SR",
+    "en": "EN"
+  },
+  "theme": {
+    "matinee": "Matine",
+    "evening": "Veče",
+    "matineeAria": "Matine tema. Klikni za večernje osvetljenje.",
+    "eveningAria": "Večernja tema. Klikni za krem matine izgled."
+  },
+  "footer": {
+    "blurb": "{{tagline}}. Ulaznice, kokice i večernja sedišta na adresi {{address}}, {{district}}.",
+    "visit": "Poseta",
+    "inside": "Unutra",
+    "snacks": "Grickalice i piće",
+    "about": "O Tiketasu",
+    "copyright": "© {{year}} Tiketas Bioskop. Lažna blagajna — bez stvarnih plaćanja."
+  },
+  "home": {
+    "nowOnScreen": "Sada na platnu · {{name}}",
+    "filmDetails": "O filmu",
+    "fullRepertoire": "Ceo repertoar",
+    "repertoire": "Repertoar",
+    "playingThisWeek": "Igra ove nedelje",
+    "weekIntro": "Pet dana projekcija od {{date}}. Izaberi poster za termine, cene i trejler.",
+    "bar": "Šank",
+    "intervalTitle": "Nešto za pauzu",
+    "allSnacks": "Sve grickalice"
+  },
+  "snacks": {
+    "bar": "Šank",
+    "title": "Piće i grickalice uz film.",
+    "intro": "Preuzmi na šanku u holu, ili dodaj dok rezervišeš sedište. Cene su u dinarima.",
+    "atLobby": "Na šanku",
+    "fallbackSubtitle": "Šank"
+  },
+  "about": {
+    "kicker": "Bioskop",
+    "title": "Mali bioskop sa glasnom bordo zavesom.",
+    "p1": "Tiketas je lažna blagajna za {{city}}: devet filmova, pet dana termina, kokice u holu i bez stvarnih plaćanja. Dokaz koncepta kako bi komšijski bioskop mogao da prodaje sedišta i grickalice iz jednog krem foajea.",
+    "p2": "Dođi na {{address}}, {{district}}. Engleske kopije sa srpskim titlom. Studentske, regularne i VIP ulaznice na blagajni, ili kroz lažnu onlajn rezervaciju sedišta i grickalica.",
+    "notes": "Beleške kuće",
+    "address": "Adresa",
+    "boxOffice": "Blagajna",
+    "programme": "Program",
+    "programmeValue": "Četiri sale · 16:15 do 21:45 · grickalice na šanku"
+  },
+  "movie": {
+    "back": "← Repertoar",
+    "details": "Detalji",
+    "directedBy": "Režija",
+    "runtime": "Trajanje",
+    "released": "Premijera",
+    "rating": "Rejting",
+    "genre": "Žanr",
+    "starring": "Uloge",
+    "tba": "Uskoro",
+    "unrated": "Bez oznake",
+    "trailer": "Trejler filma {{title}}",
+    "boxOffice": "Blagajna",
+    "availability": "Dostupnost i cene ulaznica"
+  },
+  "movieCard": {
+    "tba": "Termini uskoro"
+  },
+  "screening": {
+    "none": "Nema projekcija u narednih nekoliko dana.",
+    "subtitles": "titl",
+    "seats": "{{available}}/{{capacity}} mesta",
+    "buy": "Kupi kartu"
+  },
+  "occupancy": {
+    "open": "Ima mesta",
+    "fast": "Brzo nestaje",
+    "full": "Skoro puno"
+  },
+  "tickets": {
+    "regular": "Regularna",
+    "student": "Studentska",
+    "vip": "VIP"
+  },
+  "notFound": {
+    "title": "Ova projekcija nije na traci.",
+    "body": "Ta stranica nedostaje u programu Tiketasa. Vrati se u foaje i izaberi film koji se igra.",
+    "back": "Nazad na repertoar"
+  },
+  "checkout": {
+    "loading": "Otvaramo blagajnu…",
+    "stepSeat": "Sedište",
+    "stepSnacks": "Grickalice",
+    "stepPay": "Blagajna",
+    "seatsKicker": "Sala",
+    "seatsTitle": "Izaberi sedište",
+    "snacksKicker": "Šank",
+    "snacksTitle": "Piće i grickalice",
+    "detailsKicker": "Blagajna",
+    "detailsTitle": "Tvoji podaci",
+    "ticketType": "Tip karte",
+    "selectSeat": "Izaberi bar jedno sedište da nastaviš.",
+    "seatsPicked_one": "{{count}} sedište · {{price}}",
+    "seatsPicked_few": "{{count}} sedišta · {{price}}",
+    "seatsPicked_other": "{{count}} sedišta · {{price}}",
+    "continueSnacks": "Dalje na grickalice",
+    "snacksIntro": "Opciono — dodaj kokice i piće sada, ili nastavi samo sa kartom. Sve se preuzima na šanku.",
+    "backSeats": "Nazad na sedišta",
+    "continueCheckout": "Dalje na blagajnu",
+    "contact": "Kontakt",
+    "name": "Ime",
+    "email": "Imejl",
+    "phone": "Telefon",
+    "mockNote": "Lažna rezervacija — ništa se ne naplaćuje i ništa ne ide na server. Porudžbina ostaje u ovom pregledaču.",
+    "backSnacks": "Nazad na grickalice",
+    "confirm": "Potvrdi rezervaciju",
+    "yourOrder": "Tvoja porudžbina",
+    "seatsList": "Sedišta {{seats}}",
+    "ticketLine": "{{type}} karte",
+    "snacks": "Grickalice",
+    "none": "Nema",
+    "total": "Ukupno",
+    "booked": "Rezervisano",
+    "ready": "Tvoja lažna karta je spremna.",
+    "reference": "Referenca <strong>{{id}}</strong> za {{title}}. Ništa nije naplaćeno — ovo ostaje na ovom uređaju kao zamena za pravu blagajnu.",
+    "screening": "Projekcija",
+    "seats": "Sedišta",
+    "guest": "Gost",
+    "screen": "Platno",
+    "available": "Slobodno",
+    "yourSeat": "Tvoje sedište",
+    "taken": "Zauzeto",
+    "seatTaken": "Sedište {{id}}, zauzeto",
+    "seat": "Sedište {{id}}",
+    "fewer": "Manje {{title}}",
+    "more": "Više {{title}}",
+    "timesType": "{{count}} × {{type}}",
+    "errors": {
+      "name": "Unesi ime.",
+      "email": "Unesi ispravan imejl.",
+      "phone": "Unesi broj telefona."
+    }
+  },
+  "concessions": {
+    "kokice": {
+      "subtitle": "Puter kokice",
+      "description": "Topla, slana kokica spremljena po porudžbini. Klasičan bioskopski pratilac."
+    },
+    "kokakola330ml": {
+      "subtitle": "Hladna flašica",
+      "description": "Ohlađena kola od 330 ml, spremna za glavni film."
+    },
+    "nacosi": {
+      "subtitle": "Kukuruzni čips",
+      "description": "Hrskavi načosi za deljenje u mraku sale."
+    }
+  }
+}
