@@ -19,7 +19,7 @@ function applyThemeMode(mode: ThemeMode) {
   document.documentElement.style.colorScheme = mode
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation()
   const [mode, setMode] = useState<ThemeMode>('light')
 
@@ -45,7 +45,11 @@ export default function ThemeToggle() {
       onClick={toggleMode}
       aria-label={label}
       title={label}
-      className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] shadow-[0_8px_22px_rgba(110,34,30,0.08)] transition hover:-translate-y-0.5"
+      className={
+        compact
+          ? 'rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--sea-ink)]'
+          : 'rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)] shadow-[0_8px_22px_rgba(110,34,30,0.08)] transition hover:-translate-y-0.5'
+      }
     >
       {mode === 'dark' ? t('theme.evening') : t('theme.matinee')}
     </button>

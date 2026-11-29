@@ -211,6 +211,30 @@ a:hover {
   transform: scaleX(1);
 }
 
+.nav-island {
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    0 18px 40px rgba(28, 12, 10, 0.22);
+}
+
+.nav-island-link {
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.45rem 0.35rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.nav-island-link::after {
+  display: none;
+}
+
+.nav-island-link:hover,
+.nav-island-link.is-active {
+  background: color-mix(in oklab, var(--maroon) 14%, var(--chip-bg));
+  color: var(--sea-ink);
+}
+
 .site-footer {
   border-top: 1px solid var(--line);
   background: color-mix(in oklab, var(--header-bg) 84%, transparent 16%);
@@ -621,6 +645,12 @@ a {
     color 180ms ease,
     border-color 180ms ease,
     transform 180ms ease;
+}
+
+@media (max-width: 639px) {
+  .clear-mobile-island {
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 640px) {

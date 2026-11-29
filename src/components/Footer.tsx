@@ -8,7 +8,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="site-footer mt-16 px-4 pb-12 pt-10 text-[var(--sea-ink-soft)]">
+    <footer className="site-footer clear-mobile-island mt-16 px-4 pb-12 pt-10 text-[var(--sea-ink-soft)]">
       <div className="page-wrap grid gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <BrandLogo className="mb-4 h-12 w-auto object-contain" />
