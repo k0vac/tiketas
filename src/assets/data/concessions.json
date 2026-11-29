@@ -2,7 +2,7 @@
   {
     "id": 1,
     "slug": "kokice",
-    "title": "Kokice",
+    "title": "Popcorn",
     "subtitle": "Buttered popcorn",
     "description": "Warm, salted popcorn popped to order. The classic cinema companion.",
     "price": 450,
@@ -11,7 +11,7 @@
   {
     "id": 2,
     "slug": "kokakola330ml",
-    "title": "Koka Kola 330ml",
+    "title": "Coca-Cola 330 ml",
     "subtitle": "Ice-cold bottle",
     "description": "A chilled 330ml cola, ready for the main feature.",
     "price": 320,
@@ -20,9 +20,9 @@
   {
     "id": 3,
     "slug": "nacosi",
-    "title": "Načosi Doritos",
+    "title": "Doritos Nachos",
     "subtitle": "Corn chips",
-    "description": "Crunchy nacho chips for sharing in the dark of the sala.",
+    "description": "Crunchy nacho chips for sharing in the dark of the hall.",
     "price": 390,
     "image": "/assets/img/food/nacosi.png"
   }

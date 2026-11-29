@@ -1,6 +1,7 @@
 import concessionsJson from '#/assets/data/concessions.json' with { type: 'json' }
+import concessionsSrJson from '#/assets/data/concessions.sr.json' with { type: 'json' }
 import screeningsJson from '#/assets/data/screenings.json' with { type: 'json' }
-import { movies } from '#/assets/movies.ts'
+import { getMovies } from '#/assets/movies.ts'
 import type { MovieProfile } from '#/assets/types.ts'
 import { withBase } from '#/lib/paths.ts'
 
@@ -57,12 +58,24 @@ export const cinema = schedule.cinema
 export const cinemaToday = schedule.today
 export const ticketTypes = schedule.ticketTypes
 export const screenings = schedule.screenings
-export const concessions = (concessionsJson as Array<Concession>).map(
-  (item) => ({
+
+function prepareConcessions(
+  catalog: ReadonlyArray<Concession>,
+): Array<Concession> {
+  return catalog.map((item) => ({
     ...item,
     image: withBase(item.image) ?? item.image,
-  }),
-)
+  }))
+}
+
+const englishConcessions = prepareConcessions(concessionsJson)
+const serbianConcessions = prepareConcessions(concessionsSrJson)
+
+export function getConcessions(language = 'sr'): Array<Concession> {
+  return language.startsWith('en') ? englishConcessions : serbianConcessions
+}
+
+export const concessions = getConcessions()
 
 export const SAMPLE_TRAILER_KEY = 'aqz-KE-bpKQ'
 
@@ -96,11 +109,12 @@ export function getUpcomingDates(movieId: number, limit = 4) {
   return dates
 }
 
-export function getFeaturedMovie(): MovieProfile {
+export function getFeaturedMovie(language = 'sr'): MovieProfile {
+  const movies = getMovies(language)
   const seed = Number(cinemaToday.replaceAll('-', ''))
   const playing = movies.filter((movie) => getNextScreening(movie.id))
   const pool = playing.length > 0 ? playing : movies
-  const featured = pool[seed % pool.length]
+  const featured = pool.at(seed % pool.length)
   if (!featured) {
     throw new Error('No movies are loaded for the Tiketas programme.')
   }
@@ -163,4 +177,3 @@ export function occupancyKey(screening: Screening) {
   if (percent >= 65) return 'occupancy.fast'
   return 'occupancy.open'
 }
-

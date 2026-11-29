@@ -5,8 +5,8 @@ import { getMovieById } from '#/assets/movies.ts'
 import SeatMap from '#/components/SeatMap.tsx'
 import { usePageTitle } from '#/i18n/usePageTitle.ts'
 import {
-  concessions,
   formatRsd,
+  getConcessions,
   getScreeningById,
   ticketTypes,
 } from '#/lib/cinema.ts'
@@ -33,7 +33,9 @@ import type {
 } from '#/lib/checkout.ts'
 
 export const Route = createFileRoute('/checkout/$screeningId')({
-  validateSearch: (search: Record<string, unknown>): { step: CheckoutStep } => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { step: CheckoutStep } => ({
     step: parseCheckoutStep(search.step),
   }),
   loader: ({ params }) => {
@@ -57,7 +59,9 @@ export const Route = createFileRoute('/checkout/$screeningId')({
 
 function CheckoutPage() {
   const { t, i18n } = useTranslation()
-  const { screening, movie } = Route.useLoaderData()
+  const { screening, movie: loadedMovie } = Route.useLoaderData()
+  const movie = getMovieById(loadedMovie.id, i18n.language) ?? loadedMovie
+  const concessions = getConcessions(i18n.language)
   const { step } = Route.useSearch()
   const navigate = Route.useNavigate()
   const [draft, setDraft] = useState<CheckoutDraft | null>(null)
@@ -101,9 +105,7 @@ function CheckoutPage() {
   }
 
   function update(patch: Partial<CheckoutDraft>) {
-    setDraft((current) =>
-      current ? { ...current, ...patch } : current,
-    )
+    setDraft((current) => (current ? { ...current, ...patch } : current))
   }
 
   function toggleSeat(id: string) {
@@ -161,7 +163,9 @@ function CheckoutPage() {
   if (!draft) {
     return (
       <main className="page-wrap px-4 py-12">
-        <p className="m-0 text-[var(--sea-ink-soft)]">{t('checkout.loading')}</p>
+        <p className="m-0 text-[var(--sea-ink-soft)]">
+          {t('checkout.loading')}
+        </p>
       </main>
     )
   }
@@ -170,11 +174,19 @@ function CheckoutPage() {
     if (!order) {
       return (
         <main className="page-wrap px-4 py-12">
-          <p className="m-0 text-[var(--sea-ink-soft)]">{t('checkout.loading')}</p>
+          <p className="m-0 text-[var(--sea-ink-soft)]">
+            {t('checkout.loading')}
+          </p>
         </main>
       )
     }
-    return <Confirmation movieSlug={movie.slug} order={order} screening={screening} />
+    return (
+      <Confirmation
+        movieSlug={movie.slug}
+        order={order}
+        screening={screening}
+      />
+    )
   }
 
   const totals = draftTotals(draft, screening)
@@ -182,8 +194,14 @@ function CheckoutPage() {
     step === 'seats'
       ? { kicker: t('checkout.seatsKicker'), title: t('checkout.seatsTitle') }
       : step === 'snacks'
-        ? { kicker: t('checkout.snacksKicker'), title: t('checkout.snacksTitle') }
-        : { kicker: t('checkout.detailsKicker'), title: t('checkout.detailsTitle') }
+        ? {
+            kicker: t('checkout.snacksKicker'),
+            title: t('checkout.snacksTitle'),
+          }
+        : {
+            kicker: t('checkout.detailsKicker'),
+            title: t('checkout.detailsTitle'),
+          }
 
   return (
     <main className="page-wrap px-4 py-10 sm:py-12">
@@ -283,17 +301,13 @@ function CheckoutPage() {
                   </div>
                   <div className="px-5 py-4">
                     <p className="island-kicker m-0">
-                      {t(`concessions.${item.slug}.subtitle`, {
-                        defaultValue: item.subtitle ?? t('snacks.fallbackSubtitle'),
-                      })}
+                      {item.subtitle ?? t('snacks.fallbackSubtitle')}
                     </p>
                     <h2 className="display-title mt-1 mb-1 text-2xl text-[var(--sea-ink)]">
                       {item.title}
                     </h2>
                     <p className="m-0 text-sm leading-6 text-[var(--sea-ink-soft)]">
-                      {t(`concessions.${item.slug}.description`, {
-                        defaultValue: item.description,
-                      })}
+                      {item.description}
                     </p>
                     <div className="mt-4 flex items-center justify-between gap-3">
                       <p className="m-0 text-lg font-extrabold text-[var(--maroon)]">
@@ -302,7 +316,9 @@ function CheckoutPage() {
                       <div className="qty-stepper">
                         <button
                           type="button"
-                          aria-label={t('checkout.fewer', { title: item.title })}
+                          aria-label={t('checkout.fewer', {
+                            title: item.title,
+                          })}
                           disabled={qty === 0}
                           onClick={() => setSnackQty(item.id, qty - 1)}
                         >
@@ -429,7 +445,9 @@ function Field({
 }) {
   return (
     <label className="grid gap-1.5" htmlFor={id}>
-      <span className="text-sm font-semibold text-[var(--maroon)]">{label}</span>
+      <span className="text-sm font-semibold text-[var(--maroon)]">
+        {label}
+      </span>
       <input
         id={id}
         className="checkout-field"
@@ -440,7 +458,9 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
       />
       {error ? (
-        <span className="text-xs font-semibold text-[var(--maroon)]">{error}</span>
+        <span className="text-xs font-semibold text-[var(--maroon)]">
+          {error}
+        </span>
       ) : null}
     </label>
   )
@@ -456,7 +476,7 @@ function OrderSummary({
   totals: ReturnType<typeof draftTotals>
 }) {
   const { t, i18n } = useTranslation()
-  const snacks = concessionLines(draft)
+  const snacks = concessionLines(draft, i18n.language)
   const typeLabel = t(`tickets.${draft.ticketType}`)
   return (
     <aside className="ticket-card h-fit rounded-[1.6rem] p-5 sm:p-6">
@@ -511,10 +531,18 @@ function SummaryRow({
     <div
       className={`flex items-start justify-between gap-3 ${strong ? 'mt-2 border-t border-dashed border-[var(--line)] pt-3' : ''}`}
     >
-      <dt className={strong ? 'font-bold text-[var(--sea-ink)]' : 'text-[var(--sea-ink-soft)]'}>
+      <dt
+        className={
+          strong
+            ? 'font-bold text-[var(--sea-ink)]'
+            : 'text-[var(--sea-ink-soft)]'
+        }
+      >
         {label}
       </dt>
-      <dd className={`m-0 ${strong ? 'font-extrabold text-[var(--maroon)]' : 'text-[var(--sea-ink)]'}`}>
+      <dd
+        className={`m-0 ${strong ? 'font-extrabold text-[var(--maroon)]' : 'text-[var(--sea-ink)]'}`}
+      >
         {value}
       </dd>
     </div>
@@ -531,7 +559,7 @@ function Confirmation({
   screening: Screening
 }) {
   const { t, i18n } = useTranslation()
-  const snacks = concessionLines(order)
+  const snacks = concessionLines(order, i18n.language)
   const typeLabel = t(`tickets.${order.ticketType}`)
   return (
     <main className="page-wrap px-4 py-10 sm:py-12">
@@ -588,7 +616,10 @@ function Confirmation({
               value={formatRsd(order.ticketTotal, i18n.language)}
             />
             {snacks.length === 0 ? (
-              <SummaryRow label={t('checkout.snacks')} value={t('checkout.none')} />
+              <SummaryRow
+                label={t('checkout.snacks')}
+                value={t('checkout.none')}
+              />
             ) : (
               snacks.map((line) => (
                 <SummaryRow

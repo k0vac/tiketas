@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "slug": "kokice",
+    "title": "Kokice",
+    "subtitle": "Puter kokice",
+    "description": "Tople, slane kokice pripremljene po porudžbini. Klasičan bioskopski pratilac.",
+    "price": 450,
+    "image": "/assets/img/food/kokice.jpg"
+  },
+  {
+    "id": 2,
+    "slug": "kokakola330ml",
+    "title": "Koka Kola 330 ml",
+    "subtitle": "Hladna flašica",
+    "description": "Ohlađena kola od 330 ml, spremna za glavni film.",
+    "price": 320,
+    "image": "/assets/img/food/kokakola330ml.jpeg"
+  },
+  {
+    "id": 3,
+    "slug": "nacosi",
+    "title": "Načosi Doritos",
+    "subtitle": "Kukuruzni čips",
+    "description": "Hrskavi načosi za deljenje u mraku sale.",
+    "price": 390,
+    "image": "/assets/img/food/nacosi.png"
+  }
+]

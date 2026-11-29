@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { movies } from '#/assets/movies.ts'
+import { getMovies } from '#/assets/movies.ts'
 import ConcessionCard from '#/components/ConcessionCard.tsx'
 import MovieCard from '#/components/MovieCard.tsx'
 import { usePageTitle } from '#/i18n/usePageTitle.ts'
 import {
   cinema,
-  concessions,
   formatDateLabel,
   formatRuntime,
+  getConcessions,
   getFeaturedMovie,
   getMovieScreenings,
   getUpcomingDates,
@@ -19,7 +19,9 @@ export const Route = createFileRoute('/')({ component: Home })
 function Home() {
   const { t, i18n } = useTranslation()
   usePageTitle(t('meta.homeTitle'))
-  const featured = getFeaturedMovie()
+  const movies = getMovies(i18n.language)
+  const concessions = getConcessions(i18n.language)
+  const featured = getFeaturedMovie(i18n.language)
   const upcoming = getUpcomingDates(featured.id, 5)
   const todayScreenings = getMovieScreenings(featured.id).filter(
     (screening) => screening.date === upcoming[0],
@@ -47,7 +49,9 @@ function Home() {
               {featured.title}
             </h1>
             {featured.tagline ? (
-              <p className="mb-5 text-lg text-[#f3e6d4] italic">{featured.tagline}</p>
+              <p className="mb-5 text-lg text-[#f3e6d4] italic">
+                {featured.tagline}
+              </p>
             ) : null}
             <p className="mb-6 max-w-xl text-sm leading-6 text-[#e8d9c8] sm:text-base">
               {featured.genres.join(' · ')}
@@ -93,7 +97,11 @@ function Home() {
           </div>
           <p className="m-0 max-w-sm text-sm text-[var(--sea-ink-soft)]">
             {t('home.weekIntro', {
-              date: formatDateLabel(upcoming[0] ?? '2026-11-23', 'short', i18n.language),
+              date: formatDateLabel(
+                upcoming[0] ?? '2026-11-23',
+                'short',
+                i18n.language,
+              ),
             })}
           </p>
         </div>

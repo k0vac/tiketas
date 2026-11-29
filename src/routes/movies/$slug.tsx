@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { getMovieBySlug } from '#/assets/movies.ts'
+import { getMovieById, getMovieBySlug } from '#/assets/movies.ts'
 import ScreeningTable from '#/components/ScreeningTable.tsx'
 import { usePageTitle } from '#/i18n/usePageTitle.ts'
 import {
@@ -33,7 +33,8 @@ export const Route = createFileRoute('/movies/$slug')({
 
 function MovieDetails() {
   const { t, i18n } = useTranslation()
-  const { movie } = Route.useLoaderData()
+  const { movie: loadedMovie } = Route.useLoaderData()
+  const movie = getMovieById(loadedMovie.id, i18n.language) ?? loadedMovie
   usePageTitle(`${movie.title} · Tiketas`)
   const trailerKey = getTrailerKey(movie)
   const movieScreenings = getMovieScreenings(movie.id)
@@ -65,7 +66,9 @@ function MovieDetails() {
               {movie.title}
             </h1>
             {movie.tagline ? (
-              <p className="m-0 text-lg text-[#f3e6d4] italic">{movie.tagline}</p>
+              <p className="m-0 text-lg text-[#f3e6d4] italic">
+                {movie.tagline}
+              </p>
             ) : null}
           </div>
         </div>
@@ -87,8 +90,14 @@ function MovieDetails() {
         <aside className="island-shell rounded-[1.5rem] p-6">
           <p className="island-kicker mb-3">{t('movie.details')}</p>
           <dl className="m-0 grid gap-3 text-sm">
-            <Meta label={t('movie.directedBy')} value={directors || t('movie.tba')} />
-            <Meta label={t('movie.runtime')} value={runtime ?? t('movie.tba')} />
+            <Meta
+              label={t('movie.directedBy')}
+              value={directors || t('movie.tba')}
+            />
+            <Meta
+              label={t('movie.runtime')}
+              value={runtime ?? t('movie.tba')}
+            />
             <Meta
               label={t('movie.released')}
               value={

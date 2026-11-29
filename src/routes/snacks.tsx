@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import ConcessionCard from '#/components/ConcessionCard.tsx'
 import { usePageTitle } from '#/i18n/usePageTitle.ts'
-import { concessions } from '#/lib/cinema.ts'
+import { getConcessions } from '#/lib/cinema.ts'
 
 export const Route = createFileRoute('/snacks')({
   component: Snacks,
@@ -12,8 +12,9 @@ export const Route = createFileRoute('/snacks')({
 })
 
 function Snacks() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   usePageTitle(t('meta.snacks'))
+  const concessions = getConcessions(i18n.language)
 
   return (
     <main className="page-wrap px-4 py-12">

@@ -1,6 +1,7 @@
 import {
   concessions,
   formatDateLabel,
+  getConcessions,
   ticketTypes,
 } from '#/lib/cinema.ts'
 import type { Screening, TicketPrices } from '#/lib/cinema.ts'
@@ -124,10 +125,11 @@ export function draftTotals(draft: CheckoutDraft, screening: Screening) {
   }
 }
 
-export function concessionLines(draft: CheckoutDraft) {
+export function concessionLines(draft: CheckoutDraft, language = 'sr') {
+  const localizedConcessions = getConcessions(language)
   return Object.entries(draft.concessions)
     .map(([id, qty]) => {
-      const item = concessions.find((entry) => String(entry.id) === id)
+      const item = localizedConcessions.find((entry) => String(entry.id) === id)
       if (!item || qty < 1) return null
       return { item, qty, lineTotal: item.price * qty }
     })
@@ -193,9 +195,10 @@ export function saveOrder(order: CheckoutOrder) {
 }
 
 export function loadLastOrder(): CheckoutOrder | null {
-  const id = typeof window === 'undefined'
-    ? null
-    : window.localStorage.getItem(LAST_ORDER_KEY)
+  const id =
+    typeof window === 'undefined'
+      ? null
+      : window.localStorage.getItem(LAST_ORDER_KEY)
   if (!id) return null
   return loadOrders().find((order) => order.id === id) ?? null
 }

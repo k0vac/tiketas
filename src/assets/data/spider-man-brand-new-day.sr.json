@@ -1,0 +1,131 @@
+{
+  "id": 969681,
+  "slug": "spider-man-brand-new-day",
+  "title": "Spider-Man: Novi dan",
+  "originalTitle": "Spider-Man: Brand New Day",
+  "tagline": "Novi dan počinje sada.",
+  "overview": "Dok se kao Spider-Man neprestano bori protiv kriminala u svetu koji ga se ne seća, a pritom gleda kako njegovi stari prijatelji nastavljaju život bez njega, u Peteru Parkeru počinje promena koju možda neće moći da obuzda. Ali upravo bi ta preobrazba mogla biti jedino što može da zaustavi zastrašujuću novu pretnju gradu i ljudima koje voli — moćnog zlikovca kog niko ne može čak ni da vidi.",
+  "releaseDate": "2026-07-29",
+  "runtime": 145,
+  "status": "Objavljen",
+  "originalLanguage": "en",
+  "spokenLanguages": ["Engleski"],
+  "genres": ["Naučna fantastika", "Akcija", "Avantura"],
+  "certification": "PG-13",
+  "voteAverage": 8.5,
+  "voteCount": 7062,
+  "popularity": 310.0185,
+  "budget": 225000000,
+  "revenue": 2523147515,
+  "imdbId": "tt22084616",
+  "homepage": "https://spidermanbrandnewday.movie",
+  "poster": "/assets/img/spider-man-brand-new-day-poster.jpg",
+  "backdrop": "/assets/img/spider-man-brand-new-day-backdrop.jpg",
+  "directors": ["Destin Daniel Cretton"],
+  "writers": ["Erik Sommers", "Chris McKenna"],
+  "cast": [
+    {
+      "id": 1136406,
+      "name": "Tom Holland",
+      "character": "Peter Parker / Spider-Man",
+      "order": 0
+    },
+    {
+      "id": 1590797,
+      "name": "Sadie Sink",
+      "character": "Jean Grey",
+      "order": 1
+    },
+    {
+      "id": 2028037,
+      "name": "Tramell Tillman",
+      "character": "William 'Bill' Metzger",
+      "order": 2
+    },
+    {
+      "id": 505710,
+      "name": "Zendaya",
+      "character": "MJ",
+      "order": 3
+    },
+    {
+      "id": 1649152,
+      "name": "Jacob Batalon",
+      "character": "Ned Leeds",
+      "order": 4
+    },
+    {
+      "id": 19498,
+      "name": "Jon Bernthal",
+      "character": "Frank Castle / Punisher",
+      "order": 5
+    },
+    {
+      "id": 103,
+      "name": "Mark Ruffalo",
+      "character": "Bruce Banner / Hulk",
+      "order": 6
+    },
+    {
+      "id": 1373737,
+      "name": "Florence Pugh",
+      "character": "Yelena Belova / Black Widow",
+      "order": 7
+    },
+    {
+      "id": 59693,
+      "name": "Liza Colón-Zayas",
+      "character": "Detektivka Jean DeWolff",
+      "order": 8
+    },
+    {
+      "id": 3141,
+      "name": "Marisa Tomei",
+      "character": "May Parker",
+      "order": 9
+    },
+    {
+      "id": 3489,
+      "name": "Naomi Watts",
+      "character": "E.V. (glas)",
+      "order": 10
+    },
+    {
+      "id": 829372,
+      "name": "Michael Mando",
+      "character": "Mac Gargan / Scorpion",
+      "order": 11
+    }
+  ],
+  "trailer": {
+    "name": "Završni trejler (Peterovo putovanje)",
+    "key": "P3uI5sLosKU",
+    "site": "YouTube",
+    "type": "Trejler"
+  },
+  "keywords": [
+    "kontrola uma",
+    "Njujork",
+    "junak",
+    "mutacija",
+    "tajni identitet",
+    "superheroj",
+    "pauk",
+    "zlikovac",
+    "zasnovano na stripu",
+    "nastavak",
+    "transhumanizam",
+    "supermoć",
+    "maskirani osvetnik",
+    "paučina",
+    "scena posle odjavne špice",
+    "Marvelov filmski univerzum (MCU)"
+  ],
+  "productionCompanies": [
+    "Marvel Studios",
+    "Columbia Pictures",
+    "Pascal Pictures",
+    "TSG Entertainment"
+  ],
+  "productionCountries": ["Sjedinjene Američke Države"]
+}

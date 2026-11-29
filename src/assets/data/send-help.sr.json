@@ -1,0 +1,127 @@
+{
+  "id": 1198994,
+  "slug": "send-help",
+  "title": "Pošalji pomoć",
+  "originalTitle": "Send Help",
+  "tagline": "Upoznajte Lindu Liddle... Ona radi u strategiji i planiranju. Sada je ona glavna.",
+  "overview": "Dvoje kolega ostaje zarobljeno na pustom ostrvu kao jedini preživeli u avionskoj nesreći. Na ostrvu moraju da prevaziđu stare razmirice i sarađuju kako bi opstali, ali na kraju sve prerasta u borbu volje i dovitljivosti za goli život.",
+  "releaseDate": "2026-01-22",
+  "runtime": 113,
+  "status": "Objavljen",
+  "originalLanguage": "en",
+  "spokenLanguages": ["Engleski", "Ruski"],
+  "genres": ["Horor", "Triler", "Komedija"],
+  "certification": "R",
+  "voteAverage": 6.984,
+  "voteCount": 2529,
+  "popularity": 12.5235,
+  "budget": 40000000,
+  "revenue": 94041481,
+  "imdbId": "tt8036976",
+  "homepage": "https://www.20thcenturystudios.com/movies/send-help",
+  "poster": "/assets/img/send-help-poster.jpg",
+  "backdrop": "/assets/img/send-help-backdrop.jpg",
+  "directors": ["Sam Raimi"],
+  "writers": ["Damian Shannon", "Mark Swift"],
+  "cast": [
+    {
+      "id": 53714,
+      "name": "Rachel McAdams",
+      "character": "Linda Liddle",
+      "order": 0
+    },
+    {
+      "id": 527393,
+      "name": "Dylan O'Brien",
+      "character": "Bradley Preston",
+      "order": 1
+    },
+    {
+      "id": 4477127,
+      "name": "Edyll Ismail",
+      "character": "Zuri",
+      "order": 2
+    },
+    {
+      "id": 109438,
+      "name": "Xavier Samuel",
+      "character": "Donovan",
+      "order": 3
+    },
+    {
+      "id": 352,
+      "name": "Dennis Haysbert",
+      "character": "Franklin",
+      "order": 4
+    },
+    {
+      "id": 145248,
+      "name": "Chris Pang",
+      "character": "Chase",
+      "order": 5
+    },
+    {
+      "id": 1743358,
+      "name": "Thaneth Warakulnukroh",
+      "character": "Kapetan čamca",
+      "order": 6
+    },
+    {
+      "id": 1446431,
+      "name": "Emma Raimi",
+      "character": "River",
+      "order": 7
+    },
+    {
+      "id": 1485593,
+      "name": "Kristy Best",
+      "character": "Polly Perera",
+      "order": 8
+    },
+    {
+      "id": 2300917,
+      "name": "Francesca Waters",
+      "character": "Barbara",
+      "order": 9
+    },
+    {
+      "id": 5981610,
+      "name": "Olivia Sawyer",
+      "character": "Kandidatkinja",
+      "order": 10
+    },
+    {
+      "id": 5406321,
+      "name": "Brad Flett",
+      "character": "Trener",
+      "order": 11
+    }
+  ],
+  "trailer": {
+    "name": "Nabavite ulaznice odmah",
+    "key": "cOmnmFz_Uzs",
+    "site": "YouTube",
+    "type": "Trejler"
+  },
+  "keywords": [
+    "zlostavljanje",
+    "zamena uloga",
+    "preživljavanje",
+    "borba za opstanak",
+    "horor o preživljavanju",
+    "pusto ostrvo",
+    "borba za moć",
+    "kolege",
+    "zlostavljanje na radnom mestu",
+    "avionska nesreća",
+    "rodna neravnopravnost",
+    "komični triler",
+    "horor komedija"
+  ],
+  "productionCompanies": [
+    "Raimi Productions",
+    "20th Century Studios",
+    "TSG Entertainment"
+  ],
+  "productionCountries": ["Sjedinjene Američke Države"]
+}
