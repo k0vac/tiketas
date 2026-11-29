@@ -75,7 +75,7 @@ function MovieDetails() {
       </section>
 
       <section className="page-wrap grid gap-8 px-4 pt-10 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)]">
-        <div className="overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-black shadow-[0_22px_44px_rgba(110,34,30,0.12)]">
+        <div className="self-center overflow-hidden rounded-[1.5rem] border border-[var(--line)] bg-black shadow-[0_22px_44px_rgba(110,34,30,0.12)]">
           <div className="relative aspect-video">
             <iframe
               title={t('movie.trailer', { title: movie.title })}
