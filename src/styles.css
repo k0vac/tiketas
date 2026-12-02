@@ -465,6 +465,182 @@ a:hover {
   color: var(--maroon-deep);
 }
 
+.hall-map {
+  max-width: 21.5rem;
+  margin-inline: auto;
+}
+
+.hall-foyer {
+  margin: 0 auto 0.85rem;
+  width: min(100%, 14rem);
+  border: 1px dashed color-mix(in oklab, var(--maroon) 35%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--maroon) 8%, var(--chip-bg));
+  color: var(--maroon-deep);
+  padding: 0.45rem 1rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hall-plan {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.55rem minmax(0, 1fr);
+  grid-template-areas:
+    "h1 corridor h2"
+    "h3 corridor h4"
+    "h5 h5 h5";
+  gap: 0.7rem 0.5rem;
+  padding: 0.1rem 0 0.2rem;
+}
+
+.hall-corridor {
+  grid-area: corridor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--cream-deep) 70%, white),
+      color-mix(in oklab, var(--maroon) 22%, var(--cream-deep))
+    );
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--maroon) 18%, var(--line)) inset;
+  color: var(--maroon-deep);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hall-plan::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 3;
+  width: 100%;
+  height: 1.15rem;
+  margin-top: -0.55rem;
+  border-radius: 0 0 999px 999px;
+  background: color-mix(in oklab, var(--maroon) 22%, var(--cream-deep));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--maroon) 18%, var(--line)) inset;
+}
+
+.hall-cube {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  aspect-ratio: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  border: 2px solid var(--line);
+  border-radius: 0.85rem;
+  background: linear-gradient(165deg, var(--surface-strong), var(--cream-deep));
+  color: var(--sea-ink);
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    4px 5px 0 color-mix(in oklab, var(--maroon) 16%, var(--cream-deep)),
+    0 12px 20px rgba(110, 34, 30, 0.1);
+  cursor: pointer;
+}
+
+.hall-cube[data-side="left"][data-row="1"] {
+  grid-area: h1;
+}
+
+.hall-cube[data-side="right"][data-row="1"] {
+  grid-area: h2;
+}
+
+.hall-cube[data-side="left"][data-row="2"] {
+  grid-area: h3;
+}
+
+.hall-cube[data-side="right"][data-row="2"] {
+  grid-area: h4;
+}
+
+.hall-cube[data-side="end"] {
+  grid-area: h5;
+  justify-self: center;
+  width: min(100%, 8.15rem);
+}
+
+.hall-cube:hover {
+  border-color: color-mix(in oklab, var(--maroon) 45%, var(--line));
+  transform: translate(-1px, -2px);
+}
+
+.hall-cube[aria-pressed="true"] {
+  z-index: 2;
+  border-color: var(--maroon);
+  background: color-mix(in oklab, var(--maroon) 16%, var(--chip-bg));
+  color: var(--maroon-deep);
+  transform: translate(-2px, -3px);
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    5px 6px 0 var(--maroon),
+    0 16px 28px rgba(110, 34, 30, 0.18);
+}
+
+.hall-cube-title {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hall-cube-door {
+  position: absolute;
+  background: color-mix(in oklab, var(--maroon) 78%, black 8%);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--maroon-deep) 50%, transparent);
+}
+
+.hall-cube[data-side="left"] .hall-cube-door {
+  top: 50%;
+  right: -0.28rem;
+  width: 0.55rem;
+  height: 1.35rem;
+  transform: translateY(-50%);
+  border-radius: 2px 4px 4px 2px;
+}
+
+.hall-cube[data-side="right"] .hall-cube-door {
+  top: 50%;
+  left: -0.28rem;
+  width: 0.55rem;
+  height: 1.35rem;
+  transform: translateY(-50%);
+  border-radius: 4px 2px 2px 4px;
+}
+
+.hall-cube[data-side="end"] .hall-cube-door {
+  top: -0.28rem;
+  left: 50%;
+  width: 1.35rem;
+  height: 0.55rem;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 4px 4px;
+}
+
+.hall-cube[aria-pressed="true"] .hall-cube-door {
+  background: var(--ticket-gold);
+}
+
+.hall-preview-photo img {
+  animation: rise-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .seat-map-wrap {
   overflow-x: auto;
 }

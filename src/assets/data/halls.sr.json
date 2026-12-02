@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "slug": "cinemark-xd",
+    "kind": "cinemark-xd",
+    "title": "Cinemark XD",
+    "subtitle": "Sala 1",
+    "description": "Glavna sala levo čim izađeš iz ulaza. Platno od zida do zida, naslonjači i najglasniji zvuk u kući — za najveće filmove nedelje.",
+    "capacity": 148,
+    "image": "/assets/img/cinemas/cinemarkxd.jpeg",
+    "map": { "row": 1, "side": "left" }
+  },
+  {
+    "id": 2,
+    "slug": "regular-2",
+    "kind": "regular",
+    "title": "Regularna sala",
+    "subtitle": "Sala 2",
+    "description": "Klasično komšijsko platno desno od hodnika. Udobna sedišta, čista slika i svakodnevni repertoar od matinea do kasne projekcije.",
+    "capacity": 96,
+    "image": "/assets/img/cinemas/regular.jpeg",
+    "map": { "row": 1, "side": "right" }
+  },
+  {
+    "id": 3,
+    "slug": "lovebox",
+    "kind": "lovebox",
+    "title": "LoveBox",
+    "subtitle": "Sala 3",
+    "description": "Mala tamna soba sa sofama za dvoje. Lampe sa strane, zajedničke kokice i karte u paru — najtiša kuća u hodniku.",
+    "capacity": 24,
+    "image": "/assets/img/cinemas/lovebox.jpeg",
+    "map": { "row": 2, "side": "left" }
+  },
+  {
+    "id": 4,
+    "slug": "3d-vision",
+    "kind": "3d-vision",
+    "title": "3D Vision",
+    "subtitle": "Sala 4",
+    "description": "Naočare na vratima, dubina na platnu. Stereoskopske projekcije većih naslova nedelje, sa strmim redovima da svako sedište gleda u sliku.",
+    "capacity": 88,
+    "image": "/assets/img/cinemas/3dvis.jpeg",
+    "map": { "row": 2, "side": "right" }
+  },
+  {
+    "id": 5,
+    "slug": "regular-5",
+    "kind": "regular",
+    "title": "Regularna sala",
+    "subtitle": "Sala 5",
+    "description": "Poslednja sala na kraju hodnika. Ista poznata sedišta kao u Sali 2, malo tiša, za druga izvođenja i radne matinee.",
+    "capacity": 96,
+    "image": "/assets/img/cinemas/regular.jpeg",
+    "map": { "row": 3, "side": "end" }
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "slug": "cinemark-xd",
+    "kind": "cinemark-xd",
+    "title": "Cinemark XD",
+    "subtitle": "Hall 1",
+    "description": "The flagship room on the left as you leave the foyer. A wall-to-wall screen, recliner seats, and the loudest sound in the house — reserved for the week's biggest pictures.",
+    "capacity": 148,
+    "image": "/assets/img/cinemas/cinemarkxd.jpeg",
+    "map": { "row": 1, "side": "left" }
+  },
+  {
+    "id": 2,
+    "slug": "regular-2",
+    "kind": "regular",
+    "title": "Regular hall",
+    "subtitle": "Hall 2",
+    "description": "A classic neighbourhood screen on the right of the corridor. Comfortable seats, a clear picture, and the everyday programme from matinee to late show.",
+    "capacity": 96,
+    "image": "/assets/img/cinemas/regular.jpeg",
+    "map": { "row": 1, "side": "right" }
+  },
+  {
+    "id": 3,
+    "slug": "lovebox",
+    "kind": "lovebox",
+    "title": "LoveBox",
+    "subtitle": "Hall 3",
+    "description": "A small dark room of sofas for two. Side lamps, shared popcorn, and tickets sold in pairs — the quietest house on the corridor.",
+    "capacity": 24,
+    "image": "/assets/img/cinemas/lovebox.jpeg",
+    "map": { "row": 2, "side": "left" }
+  },
+  {
+    "id": 4,
+    "slug": "3d-vision",
+    "kind": "3d-vision",
+    "title": "3D Vision",
+    "subtitle": "Hall 4",
+    "description": "Glasses at the door, depth on the screen. Stereoscopic screenings of the week's larger titles, with a steep rake so every row looks into the picture.",
+    "capacity": 88,
+    "image": "/assets/img/cinemas/3dvis.jpeg",
+    "map": { "row": 2, "side": "right" }
+  },
+  {
+    "id": 5,
+    "slug": "regular-5",
+    "kind": "regular",
+    "title": "Regular hall",
+    "subtitle": "Hall 5",
+    "description": "The last room at the end of the hall. Same familiar seats as Hall 2, a little quieter, used for second runs and weekday matinees.",
+    "capacity": 96,
+    "image": "/assets/img/cinemas/regular.jpeg",
+    "map": { "row": 3, "side": "end" }
+  }
+]

@@ -1,5 +1,7 @@
 import concessionsJson from '#/assets/data/concessions.json' with { type: 'json' }
 import concessionsSrJson from '#/assets/data/concessions.sr.json' with { type: 'json' }
+import hallsJson from '#/assets/data/halls.json' with { type: 'json' }
+import hallsSrJson from '#/assets/data/halls.sr.json' with { type: 'json' }
 import screeningsJson from '#/assets/data/screenings.json' with { type: 'json' }
 import { getMovies } from '#/assets/movies.ts'
 import type { MovieProfile } from '#/assets/types.ts'
@@ -32,6 +34,25 @@ export type Concession = {
   description: string
   price: number
   image: string
+}
+
+export type HallKind = 'cinemark-xd' | 'lovebox' | '3d-vision' | 'regular'
+
+export type HallMapSide = 'left' | 'right' | 'end'
+
+export type CinemaHall = {
+  id: number
+  slug: string
+  kind: HallKind
+  title: string
+  subtitle: string
+  description: string
+  capacity: number
+  image: string
+  map: {
+    row: number
+    side: HallMapSide
+  }
 }
 
 export type CinemaInfo = {
@@ -76,6 +97,22 @@ export function getConcessions(language = 'sr'): Array<Concession> {
 }
 
 export const concessions = getConcessions()
+
+function prepareHalls(catalog: ReadonlyArray<CinemaHall>): Array<CinemaHall> {
+  return catalog.map((hall) => ({
+    ...hall,
+    image: withBase(hall.image) ?? hall.image,
+  }))
+}
+
+const englishHalls = prepareHalls(hallsJson)
+const serbianHalls = prepareHalls(hallsSrJson)
+
+export function getHalls(language = 'sr'): Array<CinemaHall> {
+  return language.startsWith('en') ? englishHalls : serbianHalls
+}
+
+export const halls = getHalls()
 
 export const SAMPLE_TRAILER_KEY = 'aqz-KE-bpKQ'
 

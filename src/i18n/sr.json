@@ -3,6 +3,7 @@
     "homeTitle": "Tiketas — Bioskop Beograd",
     "description": "Tiketas je lažni beogradski bioskop za ulaznice, kokice i večernja sedišta.",
     "about": "O nama · Tiketas",
+    "halls": "Sale · Tiketas",
     "snacks": "Grickalice · Tiketas",
     "film": "Film · Tiketas",
     "book": "Rezervacija · {{title}} · Tiketas",
@@ -15,6 +16,7 @@
     "homeAria": "Tiketas početna",
     "nowShowing": "Repertoar",
     "snacks": "Grickalice",
+    "halls": "Sale",
     "about": "O nama",
     "orders": "Porudžbine"
   },
@@ -37,6 +39,7 @@
     "visit": "Poseta",
     "inside": "Unutra",
     "snacks": "Grickalice i piće",
+    "halls": "Sale",
     "about": "O Tiketasu",
     "copyright": "© {{year}} Tiketas Bioskop. Lažna blagajna — bez stvarnih plaćanja."
   },
@@ -58,6 +61,15 @@
     "atLobby": "Na šanku",
     "fallbackSubtitle": "Šank"
   },
+  "halls": {
+    "kicker": "Mapa kuće",
+    "title": "Pet sala niz jedan hodnik.",
+    "intro": "Prođi hodnikom od ulaza. Klikni na salu da vidiš unutra — Cinemark XD, LoveBox, 3D Vision i dve regularne sale.",
+    "foyer": "Ulaz",
+    "corridor": "Hodnik",
+    "selectHall": "{{hall}} · {{title}}",
+    "capacity": "{{count}} sedišta"
+  },
   "about": {
     "kicker": "Bioskop",
     "title": "Mali bioskop sa glasnom bordo zavesom.",
@@ -67,7 +79,7 @@
     "address": "Adresa",
     "boxOffice": "Blagajna",
     "programme": "Program",
-    "programmeValue": "Četiri sale · 16:15 do 21:45 · grickalice na šanku"
+    "programmeValue": "Pet sala · 16:15 do 21:45 · grickalice na šanku"
   },
   "movie": {
     "back": "← Repertoar",
@@ -105,7 +117,7 @@
   },
   "notFound": {
     "title": "Ova projekcija nije na traci.",
-    "body": "Ta stranica nedostaje u programu Tiketasa. Vrati se u foaje i izaberi film koji se igra.",
+    "body": "Ta stranica nedostaje u programu Tiketasa. Vrati se u ulaz i izaberi film koji se igra.",
     "back": "Nazad na repertoar"
   },
   "checkout": {
@@ -174,7 +186,7 @@
     "logout": "Odjava",
     "loginTitle": "Dobro došao nazad.",
     "loginIntro": "Prijavi se da karte i grickalice ostanu na nalogu.",
-    "registerTitle": "Uđi u foaje.",
+    "registerTitle": "Dobro došli!",
     "registerIntro": "Napravi nalog da čuvaš rezervacije i vidiš ih kasnije.",
     "name": "Ime",
     "email": "Imejl",

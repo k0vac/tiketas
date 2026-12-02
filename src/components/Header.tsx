@@ -28,6 +28,13 @@ function SiteLinks({ island = false }: { island?: boolean }) {
         {t('nav.snacks')}
       </Link>
       <Link
+        to="/halls"
+        className={className}
+        activeProps={{ className: 'is-active' }}
+      >
+        {t('nav.halls')}
+      </Link>
+      <Link
         to="/about"
         className={className}
         activeProps={{ className: 'is-active' }}
@@ -133,7 +140,7 @@ export default function Header() {
             </div>
           </div>
           <div
-            className={`grid gap-1 text-sm font-semibold ${user ? 'grid-cols-4' : 'grid-cols-3'}`}
+            className={`grid gap-1 text-sm font-semibold ${user ? 'grid-cols-3' : 'grid-cols-4'}`}
           >
             <SiteLinks island />
           </div>

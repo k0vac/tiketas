@@ -83,6 +83,7 @@ const config = defineConfig({
       pages: [
         { path: '/' },
         { path: '/about' },
+        { path: '/halls' },
         { path: '/snacks' },
         { path: '/login' },
         { path: '/register' },

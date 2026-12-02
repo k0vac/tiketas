@@ -43,6 +43,12 @@ export default function Footer() {
               {t('footer.snacks')}
             </Link>
             <Link
+              to="/halls"
+              className="text-[var(--sea-ink)] no-underline hover:text-[var(--maroon)]"
+            >
+              {t('footer.halls')}
+            </Link>
+            <Link
               to="/about"
               className="text-[var(--sea-ink)] no-underline hover:text-[var(--maroon)]"
             >

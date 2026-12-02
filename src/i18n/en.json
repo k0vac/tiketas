@@ -3,6 +3,7 @@
     "homeTitle": "Tiketas — Cinema Belgrade",
     "description": "Tiketas is a mock Belgrade cinema for tickets, popcorn, and evening seats.",
     "about": "About · Tiketas",
+    "halls": "Halls · Tiketas",
     "snacks": "Snacks · Tiketas",
     "film": "Film · Tiketas",
     "book": "Book · {{title}} · Tiketas",
@@ -15,6 +16,7 @@
     "homeAria": "Tiketas home",
     "nowShowing": "Now showing",
     "snacks": "Snacks",
+    "halls": "Halls",
     "about": "About",
     "orders": "Orders"
   },
@@ -37,6 +39,7 @@
     "visit": "Visit",
     "inside": "Inside",
     "snacks": "Snacks & drinks",
+    "halls": "The halls",
     "about": "About Tiketas",
     "copyright": "© {{year}} Tiketas Cinema. A mock box office — no real payments."
   },
@@ -58,6 +61,15 @@
     "atLobby": "At the lobby",
     "fallbackSubtitle": "Snack bar"
   },
+  "halls": {
+    "kicker": "House map",
+    "title": "Five halls down one corridor.",
+    "intro": "Walk the hallway from the foyer. Tap a room to see inside — Cinemark XD, LoveBox, 3D Vision, and two regular halls.",
+    "foyer": "Foyer",
+    "corridor": "Hallway",
+    "selectHall": "{{hall}} · {{title}}",
+    "capacity": "{{count}} seats"
+  },
   "about": {
     "kicker": "Cinema",
     "title": "A small cinema with a loud maroon curtain.",
@@ -67,7 +79,7 @@
     "address": "Address",
     "boxOffice": "Box office",
     "programme": "Programme",
-    "programmeValue": "Four halls · 16:15 to 21:45 · snacks at the counter"
+    "programmeValue": "Five halls · 16:15 to 21:45 · snacks at the counter"
   },
   "movie": {
     "back": "← Repertoire",
