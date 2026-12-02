@@ -12,3 +12,9 @@ dist-ssr
 __unconfig*
 todos.json
 asana/
+backend/.venv/
+backend/venv/
+backend/__pycache__/
+backend/*.sqlite3
+backend/.env
+backend/

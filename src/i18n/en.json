@@ -6,13 +6,17 @@
     "snacks": "Snacks · Tiketas",
     "film": "Film · Tiketas",
     "book": "Book · {{title}} · Tiketas",
-    "bookFallback": "Book · Tiketas"
+    "bookFallback": "Book · Tiketas",
+    "login": "Log in · Tiketas",
+    "register": "Create account · Tiketas",
+    "orders": "Orders · Tiketas"
   },
   "nav": {
     "homeAria": "Tiketas home",
     "nowShowing": "Now showing",
     "snacks": "Snacks",
-    "about": "About"
+    "about": "About",
+    "orders": "Orders"
   },
   "header": {
     "city": "Belgrade · Stari Grad"
@@ -127,7 +131,7 @@
     "name": "Name",
     "email": "Email",
     "phone": "Phone",
-    "mockNote": "Mock booking only — no payment is taken and nothing is sent to a server. The order stays in this browser.",
+    "mockNote": "Mock booking — no payment is taken. The order is saved to your Tiketas account.",
     "backSnacks": "Back to snacks",
     "confirm": "Confirm booking",
     "yourOrder": "Your order",
@@ -137,8 +141,8 @@
     "none": "None",
     "total": "Total",
     "booked": "Booked",
-    "ready": "Your mock ticket is ready.",
-    "reference": "Reference <strong>{{id}}</strong> for {{title}}. Nothing was charged — this stays on this device as a stand-in for a real box office.",
+    "ready": "Your ticket is ready.",
+    "reference": "Reference <strong>{{id}}</strong> for {{title}}. Nothing was charged — the booking is saved to your account.",
     "screening": "Screening",
     "seats": "Seats",
     "guest": "Guest",
@@ -151,11 +155,49 @@
     "fewer": "Fewer {{title}}",
     "more": "More {{title}}",
     "timesType": "{{count}} × {{type}}",
+    "needAccount": "Log in or create an account so this booking stays with you.",
+    "submitting": "Saving booking…",
+    "bookingFailed": "Could not save this booking. Try again.",
+    "seatsTaken": "Those seats were just taken. Pick another seat.",
+    "viewOrders": "View your orders",
     "errors": {
       "name": "Please enter your name.",
       "email": "Please enter a valid email.",
       "phone": "Please enter a phone number."
     }
+  },
+  "auth": {
+    "kicker": "Box office",
+    "login": "Log in",
+    "register": "Create account",
+    "logout": "Log out",
+    "loginTitle": "Welcome back.",
+    "loginIntro": "Log in to keep tickets and snacks on your account.",
+    "registerTitle": "Join the foyer.",
+    "registerIntro": "Create an account to save bookings and see them later.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "submitting": "Please wait…",
+    "failed": "Something went wrong. Try again.",
+    "passwordShort": "Use at least 8 characters.",
+    "passwordMatch": "Those passwords do not match.",
+    "haveAccount": "Already have an account?",
+    "needAccount": "New to Tiketas?"
+  },
+  "orders": {
+    "kicker": "Account",
+    "title": "Your bookings",
+    "intro": "Tickets saved for {{name}}.",
+    "loading": "Opening your tickets…",
+    "empty": "No bookings yet. Pick a film and take a seat.",
+    "emptyCta": "Browse the repertoire",
+    "bookedOn": "Booked",
+    "loadFailed": "Could not load your orders.",
+    "signInTitle": "Your tickets live here.",
+    "signInPrompt": "Log in to see bookings saved to your account."
   },
   "concessions": {
     "kokice": {

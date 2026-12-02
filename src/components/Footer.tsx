@@ -48,6 +48,12 @@ export default function Footer() {
             >
               {t('footer.about')}
             </Link>
+            <Link
+              to="/orders"
+              className="text-[var(--sea-ink)] no-underline hover:text-[var(--maroon)]"
+            >
+              {t('nav.orders')}
+            </Link>
           </div>
         </div>
       </div>

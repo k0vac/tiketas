@@ -11,10 +11,11 @@ import {
   ticketTypes,
 } from '#/lib/cinema.ts'
 import type { Screening } from '#/lib/cinema.ts'
+import { ApiError, createOrder, fetchOccupiedSeats } from '#/lib/api.ts'
+import { useAuth } from '#/lib/auth.tsx'
 import {
   clearDraft,
   concessionLines,
-  createOrderId,
   draftTotals,
   formatSeatList,
   getOccupiedSeats,
@@ -64,20 +65,73 @@ function CheckoutPage() {
   const concessions = getConcessions(i18n.language)
   const { step } = Route.useSearch()
   const navigate = Route.useNavigate()
+  const { user, ready } = useAuth()
   const [draft, setDraft] = useState<CheckoutDraft | null>(null)
   const [order, setOrder] = useState<CheckoutOrder | null>(null)
   const [errors, setErrors] = useState<Partial<CheckoutDraft['contact']>>({})
-  const occupied = useMemo(() => getOccupiedSeats(screening), [screening])
+  const [bookedSeats, setBookedSeats] = useState<Array<string>>([])
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+  const occupied = useMemo(() => {
+    const next = getOccupiedSeats(screening)
+    for (const seat of bookedSeats) next.add(seat)
+    return next
+  }, [bookedSeats, screening])
+  const checkoutRedirect = `/checkout/${screening.id}?step=details`
 
   usePageTitle(t('meta.book', { title: movie.title }))
 
   useEffect(() => {
+    let cancelled = false
+    void fetchOccupiedSeats(screening.id)
+      .then((seats) => {
+        if (!cancelled) setBookedSeats(seats)
+      })
+      .catch(() => {
+        if (!cancelled) setBookedSeats([])
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [screening.id])
+
+  useEffect(() => {
     const loaded = loadDraft(screening.id)
+    const taken = getOccupiedSeats(screening)
     setDraft({
       ...loaded,
-      seats: loaded.seats.filter((seat) => !occupied.has(seat)),
+      seats: loaded.seats.filter((seat) => !taken.has(seat)),
     })
-  }, [occupied, screening.id])
+  }, [screening.id])
+
+  useEffect(() => {
+    setDraft((current) => {
+      if (!current) return current
+      const nextSeats = current.seats.filter((seat) => !occupied.has(seat))
+      if (nextSeats.length === current.seats.length) return current
+      return { ...current, seats: nextSeats }
+    })
+  }, [occupied])
+
+  useEffect(() => {
+    if (!user) return
+    setDraft((current) => {
+      if (!current) return current
+      const empty =
+        current.contact.name === '' &&
+        current.contact.email === '' &&
+        current.contact.phone === ''
+      if (!empty) return current
+      return {
+        ...current,
+        contact: {
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+        },
+      }
+    })
+  }, [user])
 
   useEffect(() => {
     if (step !== 'done') return
@@ -130,8 +184,15 @@ function CheckoutPage() {
     })
   }
 
-  function confirmBooking() {
+  async function confirmBooking() {
     if (!draft) return
+    if (!user) {
+      void navigate({
+        to: '/login',
+        search: { redirect: checkoutRedirect },
+      })
+      return
+    }
     const nextErrors = validateContact(draft.contact)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
@@ -140,24 +201,46 @@ function CheckoutPage() {
       return
     }
 
-    const totals = draftTotals(draft, screening)
-    const confirmed: CheckoutOrder = {
-      ...draft,
-      contact: {
-        name: draft.contact.name.trim(),
-        email: draft.contact.email.trim(),
-        phone: draft.contact.phone.trim(),
-      },
-      id: createOrderId(),
-      createdAt: new Date().toISOString(),
-      movieTitle: movie.title,
-      screeningLabel: screeningSummary(screening, i18n.language),
-      ...totals,
+    setSubmitting(true)
+    setSubmitError(null)
+    try {
+      const confirmed = await createOrder({
+        screeningId: screening.id,
+        ticketType: draft.ticketType,
+        seats: draft.seats,
+        concessions: draft.concessions,
+        contact: {
+          name: draft.contact.name.trim(),
+          email: draft.contact.email.trim(),
+          phone: draft.contact.phone.trim(),
+        },
+        movieTitle: movie.title,
+        screeningLabel: screeningSummary(screening, i18n.language),
+      })
+      saveOrder(confirmed)
+      clearDraft()
+      setOrder(confirmed)
+      goTo('done')
+    } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 409) {
+        setBookedSeats((current) => [...current, ...caught.seats])
+        setSubmitError(t('checkout.seatsTaken'))
+        goTo('seats')
+        return
+      }
+      if (caught instanceof ApiError && caught.status === 401) {
+        void navigate({
+          to: '/login',
+          search: { redirect: checkoutRedirect },
+        })
+        return
+      }
+      setSubmitError(
+        caught instanceof ApiError ? caught.message : t('checkout.bookingFailed'),
+      )
+    } finally {
+      setSubmitting(false)
     }
-    saveOrder(confirmed)
-    clearDraft()
-    setOrder(confirmed)
-    goTo('done')
   }
 
   if (!draft) {
@@ -365,7 +448,7 @@ function CheckoutPage() {
             className="island-shell rounded-[1.6rem] p-5 sm:p-8"
             onSubmit={(event) => {
               event.preventDefault()
-              confirmBooking()
+              void confirmBooking()
             }}
           >
             <p className="island-kicker mb-4">{t('checkout.contact')}</p>
@@ -403,9 +486,38 @@ function CheckoutPage() {
                 }
               />
             </div>
-            <p className="mt-5 mb-0 text-sm leading-6 text-[var(--sea-ink-soft)]">
-              {t('checkout.mockNote')}
-            </p>
+            {ready && !user ? (
+              <div className="mt-5 rounded-[1.1rem] border border-[var(--line)] bg-[var(--chip-bg)] p-4">
+                <p className="mt-0 mb-3 text-sm leading-6 text-[var(--sea-ink)]">
+                  {t('checkout.needAccount')}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    to="/login"
+                    search={{ redirect: checkoutRedirect }}
+                    className="btn-maroon px-4 py-2 text-xs"
+                  >
+                    {t('auth.login')}
+                  </Link>
+                  <Link
+                    to="/register"
+                    search={{ redirect: checkoutRedirect }}
+                    className="btn-cream px-4 py-2 text-xs"
+                  >
+                    {t('auth.register')}
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <p className="mt-5 mb-0 text-sm leading-6 text-[var(--sea-ink-soft)]">
+                {t('checkout.mockNote')}
+              </p>
+            )}
+            {submitError ? (
+              <p className="mt-4 mb-0 text-sm font-semibold text-[var(--maroon)]">
+                {submitError}
+              </p>
+            ) : null}
             <div className="mt-8 flex flex-wrap justify-between gap-3">
               <button
                 type="button"
@@ -414,8 +526,12 @@ function CheckoutPage() {
               >
                 {t('checkout.backSnacks')}
               </button>
-              <button type="submit" className="btn-maroon">
-                {t('checkout.confirm')}
+              <button
+                type="submit"
+                className="btn-maroon"
+                disabled={submitting || !user}
+              >
+                {submitting ? t('checkout.submitting') : t('checkout.confirm')}
               </button>
             </div>
           </form>
@@ -637,7 +753,10 @@ function Confirmation({
           </dl>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/" className="btn-maroon">
+          <Link to="/orders" className="btn-maroon">
+            {t('checkout.viewOrders')}
+          </Link>
+          <Link to="/" className="btn-cream">
             {t('notFound.back')}
           </Link>
           <Link

@@ -10,6 +10,7 @@ import {
   htmlLang,
   readStoredLocale,
 } from '../i18n/config.ts'
+import { AuthProvider } from '../lib/auth.tsx'
 import { withBase } from '../lib/paths'
 
 import appCss from '../styles.css?url'
@@ -79,10 +80,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(142,47,44,0.22)]">
-        <I18nHydrate />
-        <Header />
-        {children}
-        <Footer />
+        <AuthProvider>
+          <I18nHydrate />
+          <Header />
+          {children}
+          <Footer />
+        </AuthProvider>
         {import.meta.env.DEV ? (
           <TanStackDevtools
             config={{

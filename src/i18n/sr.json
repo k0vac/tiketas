@@ -6,13 +6,17 @@
     "snacks": "Grickalice · Tiketas",
     "film": "Film · Tiketas",
     "book": "Rezervacija · {{title}} · Tiketas",
-    "bookFallback": "Rezervacija · Tiketas"
+    "bookFallback": "Rezervacija · Tiketas",
+    "login": "Prijava · Tiketas",
+    "register": "Nalog · Tiketas",
+    "orders": "Porudžbine · Tiketas"
   },
   "nav": {
     "homeAria": "Tiketas početna",
     "nowShowing": "Repertoar",
     "snacks": "Grickalice",
-    "about": "O nama"
+    "about": "O nama",
+    "orders": "Porudžbine"
   },
   "header": {
     "city": "Beograd · Stari Grad"
@@ -128,7 +132,7 @@
     "name": "Ime",
     "email": "Imejl",
     "phone": "Telefon",
-    "mockNote": "Lažna rezervacija — ništa se ne naplaćuje i ništa ne ide na server. Porudžbina ostaje u ovom pregledaču.",
+    "mockNote": "Lažna rezervacija — ništa se ne naplaćuje. Porudžbina se čuva na tvom Tiketas nalogu.",
     "backSnacks": "Nazad na grickalice",
     "confirm": "Potvrdi rezervaciju",
     "yourOrder": "Tvoja porudžbina",
@@ -138,8 +142,8 @@
     "none": "Nema",
     "total": "Ukupno",
     "booked": "Rezervisano",
-    "ready": "Tvoja lažna karta je spremna.",
-    "reference": "Referenca <strong>{{id}}</strong> za {{title}}. Ništa nije naplaćeno — ovo ostaje na ovom uređaju kao zamena za pravu blagajnu.",
+    "ready": "Tvoja karta je spremna.",
+    "reference": "Referenca <strong>{{id}}</strong> za {{title}}. Ništa nije naplaćeno — rezervacija je sačuvana na nalogu.",
     "screening": "Projekcija",
     "seats": "Sedišta",
     "guest": "Gost",
@@ -152,11 +156,49 @@
     "fewer": "Manje {{title}}",
     "more": "Više {{title}}",
     "timesType": "{{count}} × {{type}}",
+    "needAccount": "Prijavi se ili napravi nalog da rezervacija ostane uz tebe.",
+    "submitting": "Čuvamo rezervaciju…",
+    "bookingFailed": "Rezervacija nije sačuvana. Pokušaj ponovo.",
+    "seatsTaken": "Ta sedišta su upravo zauzeta. Izaberi druga.",
+    "viewOrders": "Tvoje porudžbine",
     "errors": {
       "name": "Unesi ime.",
       "email": "Unesi ispravan imejl.",
       "phone": "Unesi broj telefona."
     }
+  },
+  "auth": {
+    "kicker": "Blagajna",
+    "login": "Prijava",
+    "register": "Napravi nalog",
+    "logout": "Odjava",
+    "loginTitle": "Dobro došao nazad.",
+    "loginIntro": "Prijavi se da karte i grickalice ostanu na nalogu.",
+    "registerTitle": "Uđi u foaje.",
+    "registerIntro": "Napravi nalog da čuvaš rezervacije i vidiš ih kasnije.",
+    "name": "Ime",
+    "email": "Imejl",
+    "phone": "Telefon",
+    "password": "Lozinka",
+    "confirmPassword": "Potvrdi lozinku",
+    "submitting": "Sačekaj…",
+    "failed": "Nešto nije u redu. Pokušaj ponovo.",
+    "passwordShort": "Koristi bar 8 karaktera.",
+    "passwordMatch": "Lozinke se ne poklapaju.",
+    "haveAccount": "Već imaš nalog?",
+    "needAccount": "Novi u Tiketasu?"
+  },
+  "orders": {
+    "kicker": "Nalog",
+    "title": "Tvoje rezervacije",
+    "intro": "Karte sačuvane za {{name}}.",
+    "loading": "Otvaramo tvoje karte…",
+    "empty": "Još nema rezervacija. Izaberi film i sedište.",
+    "emptyCta": "Pogledaj repertoar",
+    "bookedOn": "Rezervisano",
+    "loadFailed": "Porudžbine nisu učitane.",
+    "signInTitle": "Tvoje karte su ovde.",
+    "signInPrompt": "Prijavi se da vidiš rezervacije sačuvane na nalogu."
   },
   "concessions": {
     "kokice": {

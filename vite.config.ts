@@ -84,6 +84,9 @@ const config = defineConfig({
         { path: '/' },
         { path: '/about' },
         { path: '/snacks' },
+        { path: '/login' },
+        { path: '/register' },
+        { path: '/orders' },
         ...moviePages,
       ],
       prerender: {

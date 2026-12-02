@@ -1,11 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import { useAuth } from '#/lib/auth.tsx'
 import BrandLogo from './BrandLogo'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 
 function SiteLinks({ island = false }: { island?: boolean }) {
   const { t } = useTranslation()
+  const { user } = useAuth()
   const className = island ? 'nav-link nav-island-link' : 'nav-link'
 
   return (
@@ -32,6 +34,15 @@ function SiteLinks({ island = false }: { island?: boolean }) {
       >
         {t('nav.about')}
       </Link>
+      {user ? (
+        <Link
+          to="/orders"
+          className={className}
+          activeProps={{ className: 'is-active' }}
+        >
+          {t('nav.orders')}
+        </Link>
+      ) : null}
     </>
   )
 }
@@ -46,8 +57,45 @@ function BrandLink({ className }: { className: string }) {
   )
 }
 
+function AuthCluster({ compact = false }: { compact?: boolean }) {
+  const { t } = useTranslation()
+  const { user, ready, logout } = useAuth()
+
+  if (!ready) return null
+
+  if (!user) {
+    return (
+      <Link
+        to="/login"
+        className={
+          compact
+            ? 'rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--sea-ink)] no-underline'
+            : 'nav-link text-sm font-semibold'
+        }
+      >
+        {t('auth.login')}
+      </Link>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => logout()}
+      className={
+        compact
+          ? 'rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--sea-ink)]'
+          : 'rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--sea-ink)]'
+      }
+    >
+      {t('auth.logout')}
+    </button>
+  )
+}
+
 export default function Header() {
   const { t } = useTranslation()
+  const { user } = useAuth()
 
   return (
     <>
@@ -63,6 +111,7 @@ export default function Header() {
             <p className="island-kicker m-0 hidden lg:block">{t('header.city')}</p>
             <LanguageToggle />
             <ThemeToggle />
+            <AuthCluster />
           </div>
         </nav>
       </header>
@@ -80,9 +129,12 @@ export default function Header() {
             <div className="flex items-center gap-1.5">
               <LanguageToggle />
               <ThemeToggle compact />
+              <AuthCluster compact />
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-1 text-sm font-semibold">
+          <div
+            className={`grid gap-1 text-sm font-semibold ${user ? 'grid-cols-4' : 'grid-cols-3'}`}
+          >
             <SiteLinks island />
           </div>
         </nav>

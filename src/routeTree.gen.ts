@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SnacksRouteImport } from './routes/snacks'
 import { Route as CheckoutScreeningIdRouteImport } from './routes/checkout/$screeningId'
 import { Route as MoviesSlugRouteImport } from './routes/movies/$slug'
@@ -23,6 +26,21 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SnacksRoute = SnacksRouteImport.update({
@@ -44,6 +62,9 @@ const MoviesSlugRoute = MoviesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/orders': typeof OrdersRoute
+  '/register': typeof RegisterRoute
   '/snacks': typeof SnacksRoute
   '/checkout/$screeningId': typeof CheckoutScreeningIdRoute
   '/movies/$slug': typeof MoviesSlugRoute
@@ -51,6 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/orders': typeof OrdersRoute
+  '/register': typeof RegisterRoute
   '/snacks': typeof SnacksRoute
   '/checkout/$screeningId': typeof CheckoutScreeningIdRoute
   '/movies/$slug': typeof MoviesSlugRoute
@@ -59,6 +83,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/login': typeof LoginRoute
+  '/orders': typeof OrdersRoute
+  '/register': typeof RegisterRoute
   '/snacks': typeof SnacksRoute
   '/checkout/$screeningId': typeof CheckoutScreeningIdRoute
   '/movies/$slug': typeof MoviesSlugRoute
@@ -66,13 +93,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/snacks' | '/checkout/$screeningId' | '/movies/$slug'
+    | '/'
+    | '/about'
+    | '/login'
+    | '/orders'
+    | '/register'
+    | '/snacks'
+    | '/checkout/$screeningId'
+    | '/movies/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/snacks' | '/checkout/$screeningId' | '/movies/$slug'
+  to:
+    | '/'
+    | '/about'
+    | '/login'
+    | '/orders'
+    | '/register'
+    | '/snacks'
+    | '/checkout/$screeningId'
+    | '/movies/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/login'
+    | '/orders'
+    | '/register'
     | '/snacks'
     | '/checkout/$screeningId'
     | '/movies/$slug'
@@ -81,6 +126,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  LoginRoute: typeof LoginRoute
+  OrdersRoute: typeof OrdersRoute
+  RegisterRoute: typeof RegisterRoute
   SnacksRoute: typeof SnacksRoute
   CheckoutScreeningIdRoute: typeof CheckoutScreeningIdRoute
   MoviesSlugRoute: typeof MoviesSlugRoute
@@ -100,6 +148,27 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/snacks': {
@@ -129,6 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  LoginRoute: LoginRoute,
+  OrdersRoute: OrdersRoute,
+  RegisterRoute: RegisterRoute,
   SnacksRoute: SnacksRoute,
   CheckoutScreeningIdRoute: CheckoutScreeningIdRoute,
   MoviesSlugRoute: MoviesSlugRoute,
