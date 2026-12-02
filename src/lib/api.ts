@@ -24,6 +24,22 @@ export type CreateOrderInput = {
   screeningLabel: string
 }
 
+export type GiftCard = {
+  id: string
+  amount: number
+  recipientName: string
+  contact: CheckoutContact
+  qrPayload: string
+  qrDataUrl: string | null
+  createdAt: string
+}
+
+export type CreateGiftCardInput = {
+  amount: number
+  recipientName?: string
+  contact: CheckoutContact
+}
+
 export class ApiError extends Error {
   status: number
   seats: Array<string>
@@ -131,6 +147,19 @@ export function createOrder(input: CreateOrderInput) {
     method: 'POST',
     body: JSON.stringify(input),
   }).then((payload) => payload.order)
+}
+
+export function fetchGiftCards() {
+  return api<{ giftCards: Array<GiftCard> }>('/api/gift-cards').then(
+    (payload) => payload.giftCards,
+  )
+}
+
+export function createGiftCard(input: CreateGiftCardInput) {
+  return api<{ giftCard: GiftCard }>('/api/gift-cards', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  }).then((payload) => payload.giftCard)
 }
 
 export function safeRedirect(value: unknown, fallback = '/') {

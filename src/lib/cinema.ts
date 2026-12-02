@@ -79,6 +79,15 @@ export const cinema = schedule.cinema
 export const cinemaToday = schedule.today
 export const ticketTypes = schedule.ticketTypes
 export const screenings = schedule.screenings
+export const GIFT_CARD_AMOUNTS = [1000, 2000, 5000] as const
+export type GiftCardAmount = (typeof GIFT_CARD_AMOUNTS)[number]
+
+export function isGiftCardAmount(value: unknown): value is GiftCardAmount {
+  return (
+    typeof value === 'number' &&
+    (GIFT_CARD_AMOUNTS as readonly number[]).includes(value)
+  )
+}
 
 function prepareConcessions(
   catalog: ReadonlyArray<Concession>,

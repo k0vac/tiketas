@@ -28,6 +28,13 @@ function SiteLinks({ island = false }: { island?: boolean }) {
         {t('nav.snacks')}
       </Link>
       <Link
+        to="/gift-cards"
+        className={className}
+        activeProps={{ className: 'is-active' }}
+      >
+        {t('nav.gifts')}
+      </Link>
+      <Link
         to="/halls"
         className={className}
         activeProps={{ className: 'is-active' }}
@@ -102,7 +109,6 @@ function AuthCluster({ compact = false }: { compact?: boolean }) {
 
 export default function Header() {
   const { t } = useTranslation()
-  const { user } = useAuth()
 
   return (
     <>
@@ -140,7 +146,7 @@ export default function Header() {
             </div>
           </div>
           <div
-            className={`grid gap-1 text-sm font-semibold ${user ? 'grid-cols-3' : 'grid-cols-4'}`}
+            className="grid grid-cols-3 gap-1 text-sm font-semibold"
           >
             <SiteLinks island />
           </div>

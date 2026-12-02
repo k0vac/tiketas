@@ -5,8 +5,10 @@ import ConcessionCard from '#/components/ConcessionCard.tsx'
 import MovieCard from '#/components/MovieCard.tsx'
 import { usePageTitle } from '#/i18n/usePageTitle.ts'
 import {
+  GIFT_CARD_AMOUNTS,
   cinema,
   formatDateLabel,
+  formatRsd,
   formatRuntime,
   getConcessions,
   getFeaturedMovie,
@@ -127,6 +129,45 @@ function Home() {
         <div className="grid gap-4 sm:grid-cols-3">
           {concessions.map((item) => (
             <ConcessionCard key={item.id} item={item} />
+          ))}
+        </div>
+      </section>
+
+      <section className="page-wrap px-4 pt-14">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="island-kicker mb-2">{t('home.giftsKicker')}</p>
+            <h2 className="display-title m-0 text-3xl text-[var(--sea-ink)] sm:text-4xl">
+              {t('home.giftsTitle')}
+            </h2>
+          </div>
+          <Link to="/gift-cards" className="btn-cream">
+            {t('home.allGifts')}
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {GIFT_CARD_AMOUNTS.map((amount) => (
+            <Link
+              key={amount}
+              to="/gift-cards"
+              search={{ amount }}
+              className="gift-voucher no-underline"
+            >
+              <div className="gift-voucher-face">
+                <p className="m-0 text-[0.69rem] font-bold tracking-[0.18em] uppercase">
+                  Tiketas
+                </p>
+                <p className="display-title mt-3 mb-1 text-4xl leading-none text-[#fff8ef]">
+                  {formatRsd(amount, i18n.language)}
+                </p>
+                <p className="m-0 text-sm text-[#f0c7c2]">{t('gifts.forFilm')}</p>
+              </div>
+              <div className="gift-voucher-stub">
+                <span className="text-sm font-bold text-[var(--maroon)]">
+                  {t('gifts.select')}
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </section>

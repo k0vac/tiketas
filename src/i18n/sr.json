@@ -10,12 +10,14 @@
     "bookFallback": "Rezervacija · Tiketas",
     "login": "Prijava · Tiketas",
     "register": "Nalog · Tiketas",
-    "orders": "Porudžbine · Tiketas"
+    "orders": "Porudžbine · Tiketas",
+    "gifts": "Poklon kartice · Tiketas"
   },
   "nav": {
     "homeAria": "Tiketas početna",
     "nowShowing": "Repertoar",
     "snacks": "Grickalice",
+    "gifts": "Poklon",
     "halls": "Sale",
     "about": "O nama",
     "orders": "Porudžbine"
@@ -40,6 +42,7 @@
     "inside": "Unutra",
     "snacks": "Grickalice i piće",
     "halls": "Sale",
+    "gifts": "Poklon kartice",
     "about": "O Tiketasu",
     "copyright": "© {{year}} Tiketas Bioskop. Lažna blagajna — bez stvarnih plaćanja."
   },
@@ -52,7 +55,10 @@
     "weekIntro": "Pet dana projekcija od {{date}}. Izaberi poster za termine, cene i trejler.",
     "bar": "Šank",
     "intervalTitle": "Nešto za pauzu",
-    "allSnacks": "Sve grickalice"
+    "allSnacks": "Sve grickalice",
+    "giftsKicker": "Poklon",
+    "giftsTitle": "Kartica za film i kokice.",
+    "allGifts": "Poklon kartice"
   },
   "snacks": {
     "bar": "Šank",
@@ -211,6 +217,37 @@
     "loadFailed": "Porudžbine nisu učitane.",
     "signInTitle": "Tvoje karte su ovde.",
     "signInPrompt": "Prijavi se da vidiš rezervacije sačuvane na nalogu."
+  },
+  "gifts": {
+    "kicker": "Poklon",
+    "title": "Kartica za nečiju sledeću projekciju.",
+    "intro": "Tri iznosa u dinarima. Stiže na imejl sa QR kodom za blagajnu. Lažna kupovina — ništa se ne naplaćuje.",
+    "choose": "Izaberi iznos",
+    "forFilm": "Ulaznice i šank",
+    "select": "Izaberi",
+    "selected": "Izabrano",
+    "recipient": "Za koga (opciono)",
+    "recipientHint": "Ostavi prazno ako je kartica za tebe.",
+    "detailsKicker": "Blagajna",
+    "buy": "Pošalji karticu",
+    "buying": "Čuvamo karticu…",
+    "failed": "Kartica nije sačuvana. Pokušaj ponovo.",
+    "needAccount": "Prijavi se ili napravi nalog da kartica ostane uz tebe.",
+    "mockNote": "Lažna kupovina — ništa se ne naplaćuje. QR kod stiže na imejl.",
+    "booked": "Spremno",
+    "ready": "Poklon kartica je u sandučetu.",
+    "reference": "Referenca <strong>{{id}}</strong> · {{amount}}. QR kod je poslat na {{email}}.",
+    "code": "Kod",
+    "amount": "Iznos",
+    "guest": "Kupac",
+    "for": "Za",
+    "yourself": "Tebe",
+    "qrAlt": "QR kod poklon kartice {{id}}",
+    "qrHint": "Pokaži ovaj kod na blagajni, ili otvori imejl.",
+    "buyAnother": "Kupi još jednu",
+    "yours": "Tvoje kartice",
+    "empty": "Još nema poklon kartica.",
+    "loadFailed": "Kartice nisu učitane."
   },
   "concessions": {
     "kokice": {

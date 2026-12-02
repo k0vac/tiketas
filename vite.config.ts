@@ -85,6 +85,7 @@ const config = defineConfig({
         { path: '/about' },
         { path: '/halls' },
         { path: '/snacks' },
+        { path: '/gift-cards' },
         { path: '/login' },
         { path: '/register' },
         { path: '/orders' },

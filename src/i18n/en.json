@@ -10,12 +10,14 @@
     "bookFallback": "Book · Tiketas",
     "login": "Log in · Tiketas",
     "register": "Create account · Tiketas",
-    "orders": "Orders · Tiketas"
+    "orders": "Orders · Tiketas",
+    "gifts": "Gift cards · Tiketas"
   },
   "nav": {
     "homeAria": "Tiketas home",
     "nowShowing": "Now showing",
     "snacks": "Snacks",
+    "gifts": "Gifts",
     "halls": "Halls",
     "about": "About",
     "orders": "Orders"
@@ -40,6 +42,7 @@
     "inside": "Inside",
     "snacks": "Snacks & drinks",
     "halls": "The halls",
+    "gifts": "Gift cards",
     "about": "About Tiketas",
     "copyright": "© {{year}} Tiketas Cinema. A mock box office — no real payments."
   },
@@ -52,7 +55,10 @@
     "weekIntro": "Five days of screenings from {{date}}. Pick a poster for times, prices, and the trailer.",
     "bar": "Snack bar",
     "intervalTitle": "Something for the interval",
-    "allSnacks": "All snacks"
+    "allSnacks": "All snacks",
+    "giftsKicker": "Gift",
+    "giftsTitle": "A card for a film and popcorn.",
+    "allGifts": "Gift cards"
   },
   "snacks": {
     "bar": "Snack bar",
@@ -210,6 +216,37 @@
     "loadFailed": "Could not load your orders.",
     "signInTitle": "Your tickets live here.",
     "signInPrompt": "Log in to see bookings saved to your account."
+  },
+  "gifts": {
+    "kicker": "Gift",
+    "title": "A card for someone’s next screening.",
+    "intro": "Three amounts in dinars. It arrives by email with a QR code for the box office. Mock purchase — nothing is charged.",
+    "choose": "Pick an amount",
+    "forFilm": "Tickets and the snack bar",
+    "select": "Select",
+    "selected": "Selected",
+    "recipient": "For whom (optional)",
+    "recipientHint": "Leave blank if the card is for you.",
+    "detailsKicker": "Box office",
+    "buy": "Send gift card",
+    "buying": "Saving gift card…",
+    "failed": "Could not save this gift card. Try again.",
+    "needAccount": "Log in or create an account so this card stays with you.",
+    "mockNote": "Mock purchase — nothing is charged. The QR code is sent by email.",
+    "booked": "Ready",
+    "ready": "The gift card is in the inbox.",
+    "reference": "Reference <strong>{{id}}</strong> · {{amount}}. The QR code was sent to {{email}}.",
+    "code": "Code",
+    "amount": "Amount",
+    "guest": "Buyer",
+    "for": "For",
+    "yourself": "You",
+    "qrAlt": "QR code for gift card {{id}}",
+    "qrHint": "Show this code at the box office, or open the email.",
+    "buyAnother": "Buy another",
+    "yours": "Your cards",
+    "empty": "No gift cards yet.",
+    "loadFailed": "Could not load your gift cards."
   },
   "concessions": {
     "kokice": {

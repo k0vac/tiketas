@@ -823,9 +823,53 @@ a {
     transform 180ms ease;
 }
 
+.gift-voucher {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--cream);
+  box-shadow:
+    0 1px 0 var(--inset-glint) inset,
+    0 16px 32px rgba(110, 34, 30, 0.08);
+  color: inherit;
+  cursor: pointer;
+}
+
+.gift-voucher:hover,
+.gift-voucher[data-active="true"] {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--maroon) 50%, var(--line));
+}
+
+.gift-voucher[data-active="true"] {
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--maroon) 55%, transparent),
+    0 16px 32px rgba(110, 34, 30, 0.12);
+}
+
+.gift-voucher-face {
+  position: relative;
+  padding: 1.25rem 1.35rem 1.15rem;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(251, 246, 236, 0.22) 1.4px, transparent 1.6px),
+    linear-gradient(165deg, color-mix(in oklab, var(--maroon-soft) 70%, var(--maroon)), var(--maroon-deep));
+  background-size: 16px 16px, auto;
+  color: #fbf6ec;
+}
+
+.gift-voucher-stub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.35rem 1.1rem;
+  border-top: 1px dashed color-mix(in oklab, var(--maroon) 28%, var(--line));
+  background: color-mix(in oklab, var(--surface-strong) 80%, var(--cream));
+}
+
 @media (max-width: 639px) {
   .clear-mobile-island {
-    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(10.75rem + env(safe-area-inset-bottom));
   }
 }
 
